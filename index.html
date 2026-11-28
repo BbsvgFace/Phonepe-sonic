@@ -60,6 +60,11 @@ nav .nb:hover{background:var(--pp);box-shadow:0 0 0 4px rgba(95,37,159,.16)}
 
 /* hero */
 .hero{position:relative;overflow:clip;padding:132px 24px 0;text-align:center;color:#fff;background:linear-gradient(180deg,#2a0d4d 0%,#4a1c7e 22%,#5F259F 46%,#a283e3 68%,#e8def8 86%,rgba(255,255,255,0) 100%)}
+.beamfield{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.beamfield i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:999px;background:linear-gradient(90deg,transparent,var(--c) 40%,var(--c));will-change:transform;animation:beamdrift var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes beamdrift{0%{transform:translate(-22vw,22vw) rotate(-45deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(22vw,-22vw) rotate(-45deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.beamfield i{animation:none;transform:rotate(-45deg)}}
+.hero .ct,.hero .beams,.hero .phoneimg{position:relative;z-index:2}
 .hbadge{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:#fff;padding:5px 14px 5px 5px;border-radius:100px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
 .hbadge img{border-radius:50%;width:26px;height:26px}
 .hero h1{margin:26px auto 0}
@@ -370,6 +375,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 </div></nav>
 
 <header class="hero" id="top">
+ <div class="beamfield" aria-hidden="true"><i style="--x:8%;--y:38%;--w:34vw;--h:64px;--c:rgba(255,255,255,.13);--d:26s;--dl:-4s"></i><i style="--x:46%;--y:14%;--w:26vw;--h:46px;--c:rgba(255,255,255,.10);--d:32s;--dl:-18s"></i><i style="--x:70%;--y:52%;--w:30vw;--h:58px;--c:rgba(201,167,245,.22);--d:28s;--dl:-9s"></i><i style="--x:22%;--y:70%;--w:18vw;--h:34px;--c:rgba(255,194,26,.30);--d:22s;--dl:-14s"></i><i style="--x:84%;--y:10%;--w:16vw;--h:30px;--c:rgba(47,174,98,.26);--d:30s;--dl:-24s"></i><i style="--x:-6%;--y:8%;--w:22vw;--h:40px;--c:rgba(255,255,255,.08);--d:36s;--dl:-30s"></i></div>
  <div class="ct">
   <span class="hbadge"><img src="img/logo-icon.png" alt="" width="26" height="26">Sonic branding · Music Technology, IIT Kanpur</span>
   <h1>The Sound of PhonePe</h1>
