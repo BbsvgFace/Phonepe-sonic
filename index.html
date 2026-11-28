@@ -35,6 +35,7 @@ p,li{text-wrap:pretty}
 .w{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,28px)}
 .sec{padding:var(--gap) 0}
 .sec.alt{background:#F4F6F9;--card:#fff;--card2:#EEF1F6}
+.sec.alt+.sec.alt{border-top:1px solid var(--line)}
 .wide{width:min(1120px,calc(100vw - 40px));margin-left:calc(50% - min(560px,50vw - 20px))}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
 .eyebrow .n{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:8px;background:var(--ink);color:#fff;letter-spacing:.02em}
@@ -454,23 +455,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <div class="board wide" id="bo"><div class="bd-ui"><span class="bd-hint">Drag the objects around :D</span><button class="bd-rs" data-tidy="bo">Tidy up</button></div></div>
 </div></section>
 
-<!-- 11 sorting -->
-<section class="sec" id="sorting"><div class="w">
- <span class="eyebrow">Sorting what I found</span>
- <h2>Every recording had to earn its place against four words.</h2>
- <div class="hub">
-  <div class="core"><span>Phone pe</span><b>Confidence · Beam · Joy · Ascending energy</b></div>
- </div>
- <div class="buckets">
-  <div class="e"><h4>Money</h4><ul><li>Credit card</li><li>Cha ching</li><li>Notes shuffling</li></ul></div>
-  <div class="e"><h4>Heritage</h4><ul><li>Silver coin</li><li>Kaori shells</li><li>Pepper corns</li></ul></div>
-  <div class="e"><h4>Unconventional</h4><ul><li style="color:var(--red)">Temple bell<em>Could be too religious?</em></li><li>Stamp</li><li>Lock sounds</li><li>Book closing</li><li>Droplet (Liquidity)</li><li>Heart beat</li></ul></div>
-  <div class="e"><h4>Material</h4><ul><li>Wood</li><li>Marble</li><li>Stars</li><li>Marimba</li></ul></div>
- </div>
- <h3 style="margin-top:44px">In the session</h3>
- <p class="b" style="margin-top:8px">Cash, coins in hand, coins on granite, coin drops and the temple bell, cut and layered.</p>
- <div class="mk wide" style="margin-top:20px"><div class="pz" data-src="img/daw-session.jpg" data-alt="DAW session with dozens of recorded clips: cash, coins, coins in hand, coins on granite, coin drops, temple bell"></div></div>
-</div></section>
 
 <!-- 12 sounds -->
 <section class="sec alt" id="sounds"><div class="w">
