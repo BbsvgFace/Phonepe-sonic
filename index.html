@@ -223,6 +223,19 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 @media(max-width:900px){.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.smp-top{grid-template-columns:1fr}.smp-side{display:none}}
 @media(max-width:560px){.sampler{padding:12px;border-radius:22px}.screen{grid-template-columns:1fr;min-height:0}.screen b{font-size:18px}#scope{height:48px}.pads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad .key{display:none}.pad img,.pad .art,.pad .bm{height:56px}}
 @media(prefers-reduced-motion:reduce){.pad,.led{transition:none}}
+/* definition card */
+.defn{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;max-width:720px}
+.defn .dh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.defn .dw{font:600 clamp(30px,3.6vw,40px)/1.1 var(--H);letter-spacing:-.02em;color:var(--ink)}
+.defn .dp{font-size:16px;color:var(--body)}
+.defn .dpos{font-size:15px;color:var(--pp);font-weight:500}
+.defn ol{margin:16px 0 0;padding-left:22px}
+.defn li{font-size:18px;line-height:1.55;color:var(--ink);padding-left:4px}
+.defn li::marker{color:var(--faint);font-weight:600}
+.defn .dex{margin-top:14px;padding-left:16px;border-left:2px solid #d9cdef;font-style:italic;font-size:15.5px;line-height:1.7;color:var(--body);max-width:62ch}
+.defn .dor{margin-top:16px;font-size:13.5px;color:var(--body)}
+.defn .dor span{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+@media(max-width:600px){.defn{padding:20px}.defn li{font-size:16.5px}}
 /* learnings rules */
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .rule{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
@@ -478,7 +491,12 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 <section class="sec" id="research"><div class="w">
  <span class="eyebrow">What is an earcon?</span>
  <h2>A brief, distinctive sound that tells you something just happened.</h2>
- <p class="b">An <b>Earcon</b> is a brief, distinctive sound that represents a specific event or conveys other information. Earcons are a common feature of computer operating systems and applications, ranging from a simple beep to indicate an error, to the customizable sound schemes of modern operating systems that indicate startup, shutdown, and other events.</p>
+ <div class="defn" role="group" aria-label="Definition of earcon">
+  <div class="dh"><b class="dw">ear·con</b><span class="dp">/ˈɪə.kɒn/</span><i class="dpos">noun</i></div>
+  <ol><li>A brief, distinctive sound that represents a specific event or conveys other information.</li></ol>
+  <p class="dex">Earcons are a common feature of computer operating systems and applications, ranging from a simple beep to indicate an error, to the customizable sound schemes of modern operating systems that indicate startup, shutdown, and other events.</p>
+  <p class="dor"><span>Origin</span>A blend of <i>ear</i> and <i>icon</i>: an icon you hear.</p>
+ </div>
  <div class="slab">
   <div class="shot phone"><img loading="lazy" decoding="async" src="img/payment-history.jpg" alt="PhonePe payment history: three ₹1 payments to the same person within minutes"></div>
   <div class="tx"><span class="step">Field notes</span><h3>Three ₹1 payments in four minutes.</h3>
@@ -866,7 +884,7 @@ f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttrib
 
 /* motion */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const single=['.sec .eyebrow','.sec h2','.sec p.b','.sec .quote','.beamtx'];
+ const single=['.sec .eyebrow','.sec h2','.sec p.b','.sec .quote','.beamtx','.defn'];
  const zoom=['.mk','.film','.pz','.slab'];
  const grids=['.stats','.rules','.lg3','.logos','.kit','.pads','.nbpair'];
  const blocks=['.globe','.voices','.cmp'];
