@@ -6,7 +6,7 @@
 <title>The Sound of PhonePe · Bhargav Ram</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE  Bhargav's Hold Up system: calm product-designer case study, statement headlines, grey body, numbered chapters
@@ -147,6 +147,23 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .cmp li i{font-style:normal;flex:0 0 auto;width:13px;font-size:12px}
 .cmp .l li i{color:var(--faint)}.cmp .r li i{color:var(--pp)}
 @media(max-width:700px){.cmp{grid-template-columns:1fr}.cmp .p.r{border-left:0;border-top:1px solid var(--line)}}
+
+/* notebook notes */
+.nbpair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.nbfig{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin:0}
+.nbfig img{width:100%;height:100%;object-fit:cover}
+.nbfig figcaption{position:absolute;left:18px;bottom:12px;color:#fff;font:600 clamp(24px,3vw,34px)/1 var(--H);letter-spacing:-.02em;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.page{position:relative;margin-top:22px;margin-inline:10px;padding:26px 22px 26px 58px;background-color:#fffdf5;background-image:linear-gradient(90deg,transparent 44px,rgba(229,72,77,.55) 44px,rgba(229,72,77,.55) 45.5px,transparent 45.5px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,#d9e3f2 31px,#d9e3f2 32px);background-position:0 0,0 26px;border-radius:4px 4px 10px 10px;box-shadow:0 1px 2px rgba(14,16,20,.08),0 16px 32px -12px rgba(14,16,20,.22);transform:rotate(var(--tilt,0deg));font-family:Kalam,"Segoe Print","Bradley Hand",cursive;color:#23306b;z-index:1}
+.page::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:12px;background:radial-gradient(circle at 6px 6px,#e9ecf2 4.5px,rgba(14,16,20,.12) 5px,transparent 5.6px) 0 0/12px 64px repeat-y}
+.page::after{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,236,150,.75);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(14,16,20,.08)}
+.page h4{font:700 24px/32px Kalam,cursive;color:#1b2558;margin:0 0 0;text-decoration:underline;text-decoration-color:rgba(229,72,77,.6);text-underline-offset:5px;text-decoration-thickness:2px}
+.page ul{list-style:none;margin:0;padding:0}
+.page li{font-size:17.5px;line-height:32px;padding-left:16px;position:relative}
+.page li::before{content:"–";position:absolute;left:0;color:#5F259F}
+.page mark{background:linear-gradient(180deg,transparent 52%,rgba(255,214,0,.55) 52%,rgba(255,214,0,.55) 88%,transparent 88%);color:#1b2558;font-weight:700;padding:0 2px}
+.page .sig{font:400 20px/32px Kalam,cursive;color:#5F259F;margin-top:32px;text-align:right;transform:rotate(-3deg);display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.page .sig svg{width:30px;height:20px}
+@media(max-width:700px){.nbpair{grid-template-columns:1fr;gap:30px}.page{padding-left:52px}.page li{font-size:16.5px}}
 
 /* learnings rules */
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -418,17 +435,22 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Audio UX references</span>
  <h2>How AUX gave a kitchen and a phone network a voice.</h2>
  <p class="b"><b>AUX</b> is a full-service sonic branding agency. Before designing anything, I studied two of their case studies to understand what sonic branding actually involves: turning a brand’s character into short, functional sounds, each built for one specific moment.</p>
- <div class="pair mk"><figure><img loading="lazy" decoding="async" src="img/ge-kitchen.jpg" alt="GE Profile kitchen"><figcaption>GE kitchen</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/verizon.jpg" alt="Verizon storefront"><figcaption>Verizon</figcaption></figure></div>
- <div class="edge">
-  <div class="e"><span class="k">GE kitchen</span><h4>Welcome sounds</h4><p>are usually slow and almost like waking up and taking a deep breath.</p></div>
-  <div class="e"><span class="k">GE kitchen</span><h4>Wifi connected</h4><p>is like ethereal success, almost like you achieved something.</p></div>
-  <div class="e"><span class="k">GE kitchen</span><h4>One minute left</h4><p>felt like a subtler reminder but 2 tones so that the person knows its different from reminder.</p></div>
-  <div class="e"><span class="k">GE kitchen</span><h4>Reminder</h4><p>feels more rubbery, that subtle wobbly feeling is made by a typical low frequency vibrate tone and the alarm tone. which feels like it was meant to get the attention of all frequencies and refine the highs and lows</p></div>
-  <div class="e"><span class="k">GE kitchen</span><h4>Lock control’s</h4><p>feel like the sound you hear while locking or unlocking a door (cha chik)</p></div>
-  <div class="e"><span class="k">Verizon</span><h4>Listening</h4><p>doesn’t disturb the person speaking (their thoughts) but the subtle after sound gives a double check that what they are saying is being heard</p></div>
-  <div class="e" style="grid-column:1/-1"><span class="k">Verizon</span><h4>Heard</h4><p>sounds like a subtle assurance, im working on it sound</p></div>
+ <div class="nbpair mk">
+  <div class="nbcol"><figure class="nbfig"><img loading="lazy" decoding="async" src="img/ge-kitchen.jpg" alt="GE Profile kitchen"></figure>
+   <div class="page" style="--tilt:-.6deg"><h4>GE kitchen</h4><ul>
+     <li><mark>Welcome sounds</mark> are usually slow and almost like waking up and taking a deep breath.</li>
+     <li><mark>Wifi connected</mark> is like ethereal success, almost like you achieved something.</li>
+     <li><mark>One minute left</mark> felt like a subtler reminder but 2 tones so that the person knows its different from reminder.</li>
+     <li><mark>Reminder</mark> feels more rubbery, that subtle wobbly feeling is made by a typical low frequency vibrate tone and the alarm tone. which feels like it was meant to get the attention of all frequencies and refine the highs and lows</li>
+     <li><mark>Lock control’s</mark> feel like the sound you hear while locking or unlocking a door (cha chik)</li>
+   </ul></div></div>
+  <div class="nbcol"><figure class="nbfig"><img loading="lazy" decoding="async" src="img/verizon.jpg" alt="Verizon storefront"></figure>
+   <div class="page" style="--tilt:.7deg"><h4>Verizon</h4><ul>
+     <li><mark>Listening</mark> doesn’t disturb the person speaking (their thoughts) but the subtle after sound gives a double check that what they are saying is being heard</li>
+     <li><mark>Heard</mark> sounds like a subtle assurance, im working on it sound</li>
+   </ul><p class="sig">Thank you Audio UX !! <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 21C10 14 4 10 4 6a5 5 0 0 1 9-3l7 6 7-6a5 5 0 0 1 9 3c0 4-6 8-16 15z" fill="none" stroke="#E5484D" stroke-width="2"/></svg></p></div></div>
  </div>
- <p class="src">auxnyc.com/case-studies/ge-profile-audio-branding · auxnyc.com/case-studies/verizon-audio-branding · Thank you Audio UX !!</p>
+ <p class="src">auxnyc.com/case-studies/ge-profile-audio-branding · auxnyc.com/case-studies/verizon-audio-branding</p>
 </div></section>
 
 <!-- 05 learnings -->
