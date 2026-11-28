@@ -115,10 +115,10 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .edge .e p{font-size:15px;line-height:1.6;color:var(--body)}
 .edge .e .k{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
 @media(max-width:700px){.edge{grid-template-columns:1fr}}
-.lg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.lg3 .l{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
-.lg3 .l h4{margin-bottom:11px;font-size:16.5px}
-.lg3 .l p{font-size:15px;line-height:1.62;color:var(--body)}
+.lg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.lg3 .l{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px}
+.lg3 .l h4{margin-bottom:14px;font-size:17px}
+.lg3 .l p{font-size:15.5px;line-height:1.75;color:var(--body)}
 @media(max-width:820px){.lg3{grid-template-columns:1fr}}
 .mk{margin-top:clamp(28px,4vw,44px)}
 .mk img{width:100%;border-radius:20px;box-shadow:0 1px 2px rgba(14,16,20,.05),0 18px 40px rgba(14,16,20,.1)}
@@ -144,16 +144,17 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 @media(max-width:700px){.cmp{grid-template-columns:1fr}.cmp .p.r{border-left:0;border-top:1px solid var(--line)}}
 
 /* learnings rules */
-.rule{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
-.rule:last-child{border-bottom:1px solid var(--line)}
-.rule p{font-size:16px;line-height:1.62;color:var(--body)}
-.rule .viz{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.rule svg{width:96px;height:44px;flex:none}
-.rule small{display:block;font-size:12px;color:var(--faint);text-align:right;margin-top:4px}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.rule{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
+.rule svg{width:100%;height:64px;display:block}
+.rule small{display:block;font-size:12.5px;color:var(--faint);margin-top:-6px}
+.rule p{font-size:15.5px;line-height:1.7;color:var(--body);flex:1}
+.rule .mini{align-self:flex-start}
+@media(max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
 .mini{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:100px;padding:0 14px;height:38px;font-size:13px;font-weight:500;transition:border-color .15s,color .15s}
 .mini:hover{border-color:var(--pp);color:var(--pp)}
 .mini svg{width:12px;height:12px}
-@media(max-width:600px){.rule{grid-template-columns:1fr}.rule .viz{justify-content:flex-start}}
 
 /* boards */
 .board{position:relative;margin-top:clamp(28px,4vw,44px);background:#fff radial-gradient(rgba(14,16,20,.13) 1px,transparent 1.2px) 0 0/22px 22px;border:1px solid var(--line);border-radius:24px;height:clamp(460px,44vw,540px);overflow:hidden;touch-action:pan-y;contain:layout paint}
@@ -223,6 +224,7 @@ html.lock nav{display:none}
 .chip b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
 .chip:hover{border-color:var(--pp)}
 
+.credit{font-size:12.5px;line-height:1.55;color:var(--faint);margin-top:10px}
 /* voices */
 .voices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
 .voice{border-radius:18px;padding:22px 20px;color:#fff}
@@ -368,6 +370,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 <section class="sec alt" id="refcases"><div class="w">
  <span class="eyebrow">Audio UX references</span>
  <h2>How AUX gave a kitchen and a phone network a voice.</h2>
+ <p class="b"><b>AUX</b> is a full-service sonic branding agency. Before designing anything, I studied two of their case studies to understand what sonic branding actually involves: turning a brand’s character into short, functional sounds, each built for one specific moment.</p>
  <div class="pair mk"><figure><img loading="lazy" decoding="async" src="img/ge-kitchen.jpg" alt="GE Profile kitchen"><figcaption>GE kitchen</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/verizon.jpg" alt="Verizon storefront"><figcaption>Verizon</figcaption></figure></div>
  <div class="edge">
   <div class="e"><span class="k">GE kitchen</span><h4>Welcome sounds</h4><p>are usually slow and almost like waking up and taking a deep breath.</p></div>
@@ -386,8 +389,8 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">So… what did I learn?</span>
  <h2>Every kind of event has its own shape of sound.</h2>
  <p class="b">Each pattern is drawn the way I sketched it: one dot per note, higher dots are higher notes. Press play to hear a rough version.</p>
- <div id="rules" style="margin-top:24px"></div>
- <div class="lg3">
+ <div class="rules wide" id="rules"></div>
+ <div class="lg3 wide">
   <div class="l"><h4>Design can be an old constraint.</h4><p>What we think is design might just be an earlier constraint, engine sounds for example… as tech evolves, so should whats good. In <b style="color:var(--green)">Rivians</b> case, they used nature as a way to craft the sounds so that they are not loud and intrusive, it blends nature and the requirements of man.</p></div>
   <div class="l"><h4>Sound can come from nature.</h4><p>Sound can be inspired from ones nature (Shape, size, speed, element), the nature around one and the nature of other. It can cater to few and many.</p></div>
   <div class="l"><h4>Success should reassure.</h4><p>Successful responses sound positive and assurance (Assurance could be long or short sound based on which step of the process it is)</p></div>
@@ -400,6 +403,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <h2>PhonePe’s own ad tells a love story in two instruments.</h2>
  <p class="b">It’s a story where the wife is sitting next to the mother in law and <b>her speech is restricted to nods</b>. the husband sends money as a gift to her yet she is <b>unable to act out her happiness</b> due to the mother in law. so instead she uses a different way to express her love. similarly the man may not be able to get the response he wants, but she gives it via a different language. The AD feels like it shows that phone pe <b>breaks down barriers of people regardless of language, distance and culture.</b></p>
  <div class="film wide" id="film1"></div>
+ <p class="credit wide">Film: PhonePe, Remittances TV commercial. Film, footage and original soundtrack belong to PhonePe and its creative partners, shown here for academic analysis only.</p>
  <div class="chips" id="chips1"></div>
  <div class="quote"><p>“At first i didn’t realize, that the lack of music was making no sense. but after observing the ad more closely, I realized that the music also played a role in the storytelling of the ad.”</p><cite>My notes, after 3–6 rewatches</cite></div>
  <p class="b">It played the role of 2 voices with different timbre’s yet what matters is that they match each other’s melodies. This understanding gave the ad more depth. But this concept took me atleast 3-6 rewatches to grasp.</p>
@@ -484,6 +488,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <h2>Same 45 seconds of film, a new soundtrack.</h2>
  <p class="b">The picture is untouched. Switch the soundtrack while it plays: the payment sound lands on the cut to the phone, and the PhonePe sting closes the film.</p>
  <div class="film wide" id="film2"></div>
+ <p class="credit wide">Picture: PhonePe, Remittances TV commercial, original soundtrack by PhonePe and its creative partners. Re-score and earcons: Bhargav Ram. Academic concept, not affiliated with PhonePe.</p>
  <div class="key"><span><i style="background:#C9B3EE"></i>Original</span><span><i style="background:var(--pp)"></i>Re-score</span><span><i style="background:var(--yel);height:10px;width:10px;border-radius:50%"></i>My earcons</span></div>
  <div class="fig wide"><svg id="chart" role="img" aria-label="Loudness over time for the original and re-scored soundtracks"></svg></div>
  <div class="cmp">
@@ -591,7 +596,7 @@ const RULES=[
  {t:'<b>Long sounds</b> are used in <b>welcome</b> or <b>processing</b> ques.',c:'#9b7bd4',d:[[.8,.75],[2.2,.5],[3.6,.25]],go:()=>swell([60,64,67,72],2.6)}];
 const dots=(a,c,big)=>a.map((p,j)=>`<circle cx="${p[0]*22}" cy="${p[1]*44}" r="${big&&j===0?7:5}" fill="${c}"/>`).join('');
 const line=(a,c)=>`<polyline points="${a.map(p=>p[0]*22+','+p[1]*44).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
-$('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><p>${r.t}</p><div><div class="viz"><svg viewBox="0 0 96 44" aria-hidden="true">${line(r.d,r.c)}${r.d2?line(r.d2,r.c2):''}${dots(r.d,r.c)}${r.d2?dots(r.d2,r.c2,1):''}</svg><button class="mini" data-r="${i}">${IC.play} Play</button></div>${r.cap?`<small>${r.cap}</small>`:''}</div></div>`).join('');
+$('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><svg viewBox="-4 -6 104 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${line(r.d,r.c)}${r.d2?line(r.d2,r.c2):''}${dots(r.d,r.c)}${r.d2?dots(r.d2,r.c2,1):''}</svg>${r.cap?`<small>${r.cap}</small>`:''}<p>${r.t}</p><button class="mini" data-r="${i}">${IC.play} Play</button></div>`).join('');
 $$('#rules .mini').forEach(b=>b.addEventListener('click',()=>{try{RULES[+b.dataset.r].go()}catch(e){}}));
 
 /* pan + zoom viewers */
