@@ -22,7 +22,7 @@ TYPE   Figtree everywhere, Google Sans Flex for the nav logo (matches Hold Up an
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:92px}
 body{font-family:var(--F);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.68}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pp);outline-offset:3px;border-radius:8px}
@@ -240,6 +240,11 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .extlink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 14px;border:1px solid var(--line);border-radius:100px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
 .extlink:hover{border-color:var(--pp);color:var(--pp)}
 .extlink svg{width:14px;height:14px}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:24px 0 44px}
+.jump>span{font-size:13px;color:var(--faint);margin-right:2px}
+.jump .extlink{margin-top:0}
+.extlink.go{background:var(--pp);border-color:var(--pp);color:#fff}
+.extlink.go:hover{background:#4a1c7e;color:#fff}
 .mapfig{max-width:720px;margin-inline:auto}
 .daw img{border-radius:14px}
 .chap{background:#0d0b11;color:#fff;padding:clamp(72px,10vw,128px) 0}
@@ -477,7 +482,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
   <p>Building a sonic identity for India’s payments app.</p>
  </div>
  <div class="beams" id="beams"></div>
- <img class="phoneimg" src="img/hero.jpg" alt="Opening shot of the PhonePe Remittances ad: the husband at a fish harbour">
+ <img width="1800" height="765" class="phoneimg" src="img/hero.jpg" alt="Opening shot of the PhonePe Remittances ad: the husband at a fish harbour">
 </header>
 
 <section class="meta-sec"><div class="w">
@@ -499,7 +504,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
   <div><b data-n="30" data-dp="0" data-s=" cr+">30 cr+</b><span>registered users, June 2021</span></div>
   <div><b data-n="2" data-dp="0" data-s=" cr+">2 cr+</b><span>merchants</span></div>
  </div>
- <figure class="mk wide"><img loading="lazy" decoding="async" src="img/beam.jpg" alt="The Beam: PhonePe's logo riding a green pill shape, beside colourful beam compositions"><figcaption class="credit">Image: PhonePe brand guidelines.</figcaption></figure>
+ <figure class="mk wide"><img width="2000" height="818" loading="lazy" decoding="async" src="img/beam.jpg" alt="The Beam: PhonePe's logo riding a green pill shape, beside colourful beam compositions"><figcaption class="credit">Image: PhonePe brand guidelines.</figcaption></figure>
  <div class="beamtx"><span class="step">The Beam</span>
    <p class="b">Always moving <b style="color:var(--pp)">forwards &amp; upwards</b>, the Beam is a flexible yet consistent brand marker for PhonePe. It integrates with communication in static &amp; moving media, with flexibility for use with images, video, typography and illustration. While consistent in form—variations of size, colour, movement &amp; composition of the Beam—allow purposeful adaptation and add expressive vibrancy to the PhonePe brand world.</p>
  </div>
@@ -511,15 +516,16 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <h2>Before making a single sound, I collected the words the visual identity was built on.</h2>
  <div class="globe wide" id="globe" aria-label="Brand words orbiting a dotted map of India">
   <img class="india" src="img/india-dots.svg" alt="Dotted map of India" draggable="false">
-  <img class="pmark" src="img/phonepe-mark.png" alt="PhonePe logo" draggable="false">
+  <img width="256" height="256" class="pmark" src="img/phonepe-mark.png" alt="PhonePe logo" draggable="false">
   <span class="gh">Drag to spin</span>
  </div>
- <figure class="mk wide"><img loading="lazy" decoding="async" src="img/brand-world.jpg" alt="PhonePe brand world: the logo, Beam shapes in yellow, orange, green and blue, and an illustrated hand holding a phone"><figcaption class="credit">Image: PhonePe brand identity by Codesign, <a href="https://www.codesign.in/codesign-projects/moving-ahead-together">codesign.in</a>.</figcaption></figure>
+ <figure class="mk wide"><img width="2000" height="1125" loading="lazy" decoding="async" src="img/brand-world.jpg" alt="PhonePe brand world: the logo, Beam shapes in yellow, orange, green and blue, and an illustrated hand holding a phone"><figcaption class="credit">Image: PhonePe brand identity by Codesign, <a href="https://www.codesign.in/codesign-projects/moving-ahead-together">codesign.in</a>.</figcaption></figure>
 </div></section>
 
 <section class="sec" id="research"><div class="w">
  <span class="eyebrow">What is an earcon?</span>
  <h2>A brief, distinctive sound that tells you something just happened.</h2>
+ <div class="jump" aria-label="Skip ahead"><span>In a hurry?</span><a class="extlink go" href="#sounds">Jump to the final sounds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></a><a class="extlink" href="#rescore">Jump to the ad redesign <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></a></div>
  <div class="defn" role="group" aria-label="Definition of earcon">
   <div class="dh"><b class="dw">ear·con</b><span class="dp">/ˈɪə.kɒn/</span><i class="dpos">noun</i></div>
   <ol><li>A brief, distinctive sound that represents a specific event or conveys other information.</li></ol>
@@ -527,7 +533,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
   <p class="dor"><span>Origin</span>A blend of <i>ear</i> and <i>icon</i>: an icon you hear.</p>
  </div>
  <div class="slab">
-  <div class="shot phone"><img loading="lazy" decoding="async" src="img/payment-history.jpg" alt="PhonePe payment history: three ₹1 payments to the same person within minutes"></div>
+  <div class="shot phone"><img width="405" height="900" loading="lazy" decoding="async" src="img/payment-history.jpg" alt="PhonePe payment history: three ₹1 payments to the same person within minutes"></div>
   <div class="tx"><span class="step">Field notes</span><h3>Three ₹1 payments in four minutes.</h3>
    <p>To study PhonePe’s own sounds, I had to trigger them, again and again.</p>
    <span class="hand">The things we do for sounds~</span></div>
@@ -540,7 +546,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <p class="b"><b>AUX</b> is a full-service sonic branding agency. Before designing anything, I studied two of their case studies to understand what sonic branding actually involves: turning a brand’s character into short, functional sounds, each built for one specific moment.</p>
  <a class="extlink" href="https://www.auxnyc.com" target="_blank" rel="noopener">Visit AUX, auxnyc.com <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
  <div class="nbpair mk">
-  <div class="nbcol"><figure class="nbfig"><img loading="lazy" decoding="async" src="img/ge-kitchen.jpg" alt="GE Profile kitchen"></figure>
+  <div class="nbcol"><figure class="nbfig"><img width="900" height="507" loading="lazy" decoding="async" src="img/ge-kitchen.jpg" alt="GE Profile kitchen"></figure>
    <div class="page" style="--tilt:-.6deg"><h4>GE kitchen</h4><ul>
      <li><mark>Welcome sounds</mark> are usually slow and almost like waking up and taking a deep breath.</li>
      <li><mark>Wifi connected</mark> is like ethereal success, almost like you achieved something.</li>
@@ -548,7 +554,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
      <li><mark>Reminder</mark> feels more rubbery, that subtle wobbly feeling is made by a typical low frequency vibrate tone and the alarm tone. which feels like it was meant to get the attention of all frequencies and refine the highs and lows</li>
      <li><mark>Lock control’s</mark> feel like the sound you hear while locking or unlocking a door (cha chik)</li>
    </ul></div></div>
-  <div class="nbcol"><figure class="nbfig"><img loading="lazy" decoding="async" src="img/verizon.jpg" alt="Verizon storefront"></figure>
+  <div class="nbcol"><figure class="nbfig"><img width="900" height="506" loading="lazy" decoding="async" src="img/verizon.jpg" alt="Verizon storefront"></figure>
    <div class="page" style="--tilt:.7deg"><h4>Verizon</h4><ul>
      <li><mark>Listening</mark> doesn’t disturb the person speaking (their thoughts) but the subtle after sound gives a double check that what they are saying is being heard</li>
      <li><mark>Heard</mark> sounds like a subtle assurance, im working on it sound</li>
@@ -573,8 +579,8 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Other payment apps</span>
  <h2>I went through the sonic identity of all these apps.</h2>
  <div class="logos">
-  <div><img loading="lazy" decoding="async" src="img/logo-gpay.jpg" alt="Google Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-paytm.jpg" alt="Paytm"></div><div><img loading="lazy" decoding="async" src="img/logo-paypal.jpg" alt="PayPal"></div>
-  <div><img loading="lazy" decoding="async" src="img/logo-applepay.png" alt="Apple Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-slice.jpg" alt="slice"></div><div><img loading="lazy" decoding="async" src="img/logo-cred.png" alt="CRED"></div>
+  <div><img width="512" height="512" loading="lazy" decoding="async" src="img/logo-gpay.jpg" alt="Google Pay"></div><div><img width="520" height="260" loading="lazy" decoding="async" src="img/logo-paytm.jpg" alt="Paytm"></div><div><img width="520" height="520" loading="lazy" decoding="async" src="img/logo-paypal.jpg" alt="PayPal"></div>
+  <div><img width="520" height="214" loading="lazy" decoding="async" src="img/logo-applepay.png" alt="Apple Pay"></div><div><img width="512" height="512" loading="lazy" decoding="async" src="img/logo-slice.jpg" alt="slice"></div><div><img width="520" height="226" loading="lazy" decoding="async" src="img/logo-cred.png" alt="CRED"></div>
  </div>
 </div></section>
 
@@ -589,7 +595,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Heritage (sound scape)</span>
  <h2>From kaudi shells to digital money.</h2>
  <p class="b">Currency in India has undergone a remarkable transformation, evolving alongside its rich cultural and historical developments—from the use of <b>Kaudi shells</b> to the rise of <b>digital money</b>. My objective was to explore the history of currency in depth and reflect different historical eras through my soundscape.</p>
- <figure class="mk mapfig"><img loading="lazy" decoding="async" src="img/currency-map.jpg" alt="A winding road of Indian currency from phooti kaudi and kaudi shells through dumri, dhela, pie, paisa and anna coins up to the one rupee"></figure>
+ <figure class="mk mapfig"><img width="861" height="904" loading="lazy" decoding="async" src="img/currency-map.jpg" alt="A winding road of Indian currency from phooti kaudi and kaudi shells through dumri, dhela, pie, paisa and anna coins up to the one rupee"></figure>
 </div></section>
 
 <section class="sec" id="hunt"><div class="w">
@@ -605,7 +611,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </div>
  <h3 style="margin-top:56px">In the session</h3>
  <p class="b" style="margin-top:8px">Cash, coins in hand, coins on granite, coin drops and the temple bell, cut and layered in Ableton.</p>
- <figure class="mk wide daw" style="margin-top:20px"><img loading="lazy" decoding="async" src="img/daw-session.jpg" alt="Ableton session with dozens of recorded clips: cash, coins, coins in hand, coins on granite, coin drops, temple bell"></figure>
+ <figure class="mk wide daw" style="margin-top:20px"><img width="1610" height="687" loading="lazy" decoding="async" src="img/daw-session.jpg" alt="Ableton session with dozens of recorded clips: cash, coins, coins in hand, coins on granite, coin drops, temple bell"></figure>
 </div></section>
 
 <section class="sec alt" id="sounds"><div class="w">
@@ -628,8 +634,8 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <div class="quote"><p>“At first i didn’t realize, that the lack of music was making no sense. but after observing the ad more closely, I realized that the music also played a role in the storytelling of the ad.”</p><cite>My notes, after 3–6 rewatches</cite></div>
  <p class="b">It played the role of 2 voices with different timbre’s yet what matters is that they match each other’s melodies. This understanding gave the ad more depth. But this concept took me atleast 3-6 rewatches to grasp.</p>
  <div class="voices">
-  <div class="voice" style="background:#C8571A"><img loading="lazy" decoding="async" src="img/voice-man.jpg" alt="The husband on the phone at the fish harbour" style="object-position:58% 45%"><div class="vt"><span>The man</span><h3>Trumpet</h3><p>expressive and loud. The loudness of the trumpet is for the man and the sharpness is for his bhojpuri descent</p></div></div>
-  <div class="voice" style="background:var(--pp)"><img loading="lazy" decoding="async" src="img/voice-woman.jpg" alt="The wife smiling as she listens on the phone" style="object-position:48% 40%"><div class="vt"><span>The woman</span><h3>Harp</h3><p>subtle and soft</p></div></div>
+  <div class="voice" style="background:#C8571A"><img width="1400" height="313" loading="lazy" decoding="async" src="img/voice-man.jpg" alt="The husband on the phone at the fish harbour" style="object-position:58% 45%"><div class="vt"><span>The man</span><h3>Trumpet</h3><p>expressive and loud. The loudness of the trumpet is for the man and the sharpness is for his bhojpuri descent</p></div></div>
+  <div class="voice" style="background:var(--pp)"><img width="1400" height="305" loading="lazy" decoding="async" src="img/voice-woman.jpg" alt="The wife smiling as she listens on the phone" style="object-position:48% 40%"><div class="vt"><span>The woman</span><h3>Harp</h3><p>subtle and soft</p></div></div>
  </div>
  <ul class="bl">
   <li><i>—</i><span><b>13 second mark.</b> Music plays at the mention of phone pe.</span></li>
