@@ -671,9 +671,9 @@ const RULES=[
  {t:'<b style="color:var(--blue)">Input</b> and <b style="color:var(--green)">output</b> sounds can always be a swift. <b style="color:var(--green)">ascending</b> and <b style="color:var(--blue)">descending</b>',c:'var(--green)',d:[[.6,.75],[1.6,.3]],c2:'var(--blue)',d2:[[2.4,.3],[3.4,.6]],cap:'Usually one note is dominant',go:()=>{synth([67,74],'sine',.1,.35,.16);setTimeout(()=>synth([74,67],'sine',.1,.35,.16),650)}},
  {t:'<b>Long sounds</b> are used in <b>welcome</b> or <b>processing</b> ques.',c:'#9b7bd4',d:[[.8,.75],[2.2,.5],[3.6,.25]],go:()=>swell([60,64,67,72],2.6)}];
 const dots=(a,c,big)=>a.map((p,j)=>`<circle cx="${p[0]*22}" cy="${p[1]*44}" r="${big&&j===0?7:5}" fill="${c}"/>`).join('');
-const bars=(a,c)=>a.map(p=>`<rect x="${(p[0]*22-.6).toFixed(1)}" y="${(p[1]*44).toFixed(1)}" width="1.2" height="${(48-p[1]*44).toFixed(1)}" rx=".6" fill="${c}" opacity=".35"/>`).join('')+`<line x1="-2" x2="98" y1="48" y2="48" stroke="#D5D9E2" stroke-width=".8"/>`;
+const staff=()=>[6,14,22,30,38].map(y=>`<line x1="-2" x2="98" y1="${y}" y2="${y}" stroke="#D5D9E2" stroke-width=".7"/>`).join('')+`<line x1="-2" x2="-2" y1="6" y2="38" stroke="#C3C8D2" stroke-width=".9"/><line x1="98" x2="98" y1="6" y2="38" stroke="#C3C8D2" stroke-width=".9"/>`;
 const line=(a,c)=>`<polyline points="${a.map(p=>p[0]*22+','+p[1]*44).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
-$('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><svg viewBox="-4 -6 104 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${bars(r.d,r.c)}${r.d2?bars(r.d2,r.c2):''}${line(r.d,r.c)}${r.d2?line(r.d2,r.c2):''}${dots(r.d,r.c)}${r.d2?dots(r.d2,r.c2,1):''}</svg>${r.cap?`<small>${r.cap}</small>`:''}<p>${r.t}</p><button class="mini" data-r="${i}">${IC.play} Play</button></div>`).join('');
+$('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><svg viewBox="-4 -6 104 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${staff()}${line(r.d,r.c)}${r.d2?line(r.d2,r.c2):''}${dots(r.d,r.c)}${r.d2?dots(r.d2,r.c2,1):''}</svg>${r.cap?`<small>${r.cap}</small>`:''}<p>${r.t}</p><button class="mini" data-r="${i}">${IC.play} Play</button></div>`).join('');
 $$('#rules .mini').forEach(b=>b.addEventListener('click',()=>{try{RULES[+b.dataset.r].go()}catch(e){}}));
 
 /* pan + zoom viewers */
