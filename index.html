@@ -247,6 +247,12 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .extlink.go:hover{background:#4a1c7e;color:#fff}
 .mapfig{max-width:720px;margin-inline:auto}
 .daw img{border-radius:14px}
+.sess{margin-top:clamp(56px,7vw,80px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--line)}
+.sess h3{font-size:22px;font-weight:600}
+.sess p.b{margin-top:8px}
+.srcs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.srcs li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13.5px;font-weight:500;color:var(--ink)}
+.srcs li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pp)}
 .chap{background:#0d0b11;color:#fff;padding:clamp(72px,10vw,128px) 0;text-align:center}
 .chap .eyebrow{justify-content:center}
 .chap .eyebrow{color:#b98cf0}
@@ -610,8 +616,11 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
   </div>
   <div class="pads" id="pads"></div>
  </div>
- <h3 style="margin-top:56px">In the session</h3>
- <p class="b" style="margin-top:8px">Cash, coins in hand, coins on granite, coin drops and the temple bell, cut and layered in Ableton.</p>
+ <div class="sess">
+  <h3>In the session</h3>
+  <p class="b">Every take went into one Ableton session, where I cut, compared and layered them.</p>
+  <ul class="srcs" aria-label="Recordings in the session"><li>Cash</li><li>Coins in hand</li><li>Coins on granite</li><li>Coin drops</li><li>Temple bell</li></ul>
+ </div>
  <figure class="mk wide daw" style="margin-top:20px"><img width="1610" height="687" loading="lazy" decoding="async" src="img/daw-session.jpg" alt="Ableton session with dozens of recorded clips: cash, coins, coins in hand, coins on granite, coin drops, temple bell"></figure>
 </div></section>
 
