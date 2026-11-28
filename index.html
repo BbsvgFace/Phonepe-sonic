@@ -347,7 +347,9 @@ html.lock nav{display:none}
 .credit{font-size:13px;line-height:1.5;color:var(--body);margin-top:12px}
 /* voices */
 .voices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.voice{border-radius:18px;padding:22px 20px;color:#fff}
+.voice{border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.voice img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.voice .vt{padding:20px 20px 22px;flex:1}
 .voice span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .voice h3{font-size:28px;margin:4px 0 8px}
 .voice p{font-size:15px;line-height:1.55;opacity:.92}
@@ -558,8 +560,8 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <div class="quote"><p>“At first i didn’t realize, that the lack of music was making no sense. but after observing the ad more closely, I realized that the music also played a role in the storytelling of the ad.”</p><cite>My notes, after 3–6 rewatches</cite></div>
  <p class="b">It played the role of 2 voices with different timbre’s yet what matters is that they match each other’s melodies. This understanding gave the ad more depth. But this concept took me atleast 3-6 rewatches to grasp.</p>
  <div class="voices">
-  <div class="voice" style="background:#C8571A"><span>The man</span><h3>Trumpet</h3><p>expressive and loud. The loudness of the trumpet is for the man and the sharpness is for his bhojpuri descent</p></div>
-  <div class="voice" style="background:var(--pp)"><span>The woman</span><h3>Harp</h3><p>subtle and soft</p></div>
+  <div class="voice" style="background:#C8571A"><img loading="lazy" decoding="async" src="img/voice-man.jpg" alt="The husband on the phone at the fish harbour" style="object-position:58% 45%"><div class="vt"><span>The man</span><h3>Trumpet</h3><p>expressive and loud. The loudness of the trumpet is for the man and the sharpness is for his bhojpuri descent</p></div></div>
+  <div class="voice" style="background:var(--pp)"><img loading="lazy" decoding="async" src="img/voice-woman.jpg" alt="The wife smiling as she listens on the phone" style="object-position:48% 40%"><div class="vt"><span>The woman</span><h3>Harp</h3><p>subtle and soft</p></div></div>
  </div>
  <ul class="bl">
   <li><i>—</i><span><b>13 second mark.</b> Music plays at the mention of phone pe.</span></li>
