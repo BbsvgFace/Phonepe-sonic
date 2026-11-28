@@ -78,12 +78,15 @@ nav .nb:hover{background:var(--pp);box-shadow:0 0 0 4px rgba(95,37,159,.16)}
 .scrollcue{position:absolute;z-index:3;left:0;right:0;bottom:22px;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 
 /* meta */
-.meta{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.meta div{flex:1 1 0;min-width:150px;padding:20px 18px 20px 0}
-.meta div+div{padding-left:18px;border-left:1px solid var(--line)}
-.meta span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--body);margin-bottom:7px}
-.meta b{font-size:15px;font-weight:500;line-height:1.48}
-@media(max-width:700px){.meta{display:grid;grid-template-columns:1fr 1fr}.meta div{min-width:0;padding:16px 14px 16px 0;border-left:0}.meta div+div{padding-left:0;border-left:0}.meta div:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}.meta div:nth-child(n+3){border-top:1px solid var(--line)}}
+.metaband{background:linear-gradient(100deg,#EFE8FA 0%,#F7F4FC 45%,#F4F1FB 70%,#EAE2F8 100%);padding:clamp(18px,2.5vw,28px) 0}
+.meta{display:grid;grid-template-columns:1.1fr 1.1fr .8fr 1.5fr;border-top:1px solid rgba(14,16,20,.07);border-bottom:1px solid rgba(14,16,20,.07)}
+.meta div{padding:24px 22px 26px}
+.meta div:first-child{padding-left:0}
+.meta div+div{border-left:1px solid rgba(14,16,20,.07)}
+.meta span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9AA0AE;margin-bottom:12px}
+.meta b{display:block;font-size:15.5px;font-weight:400;line-height:1.62;color:var(--ink)}
+@media(max-width:800px){.meta{grid-template-columns:1fr 1fr}.meta div{padding:18px 16px}.meta div:nth-child(odd){padding-left:0;border-left:0}.meta div:nth-child(n+3){border-top:1px solid rgba(14,16,20,.07)}}
+@media(max-width:420px){.meta{grid-template-columns:1fr}.meta div{padding:16px 0!important;border-left:0!important}.meta div+div{border-top:1px solid rgba(14,16,20,.07)}}
 
 /* shared blocks */
 .quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;margin-top:24px}
@@ -348,7 +351,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <i class="ghost" style="width:46%;height:120px;left:58%;top:12%"></i>
  <i class="ghost" style="width:30%;height:90px;left:-6%;top:58%"></i>
  <div class="ct">
-  <span class="eyebrow">Sound design · PhonePe (concept)</span>
+  <span class="eyebrow">Sonic branding · PhonePe (concept)</span>
   <h1>The Sound of PhonePe</h1>
   <p>Building a sonic identity for India’s payments app, from kaudi shells to UPI.</p>
  </div>
@@ -356,13 +359,12 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <img class="phoneimg" src="img/hero.jpg" alt="Opening shot of the PhonePe Remittances ad: the husband at a fish harbour">
 </header>
 
-<section class="sec" style="padding:clamp(30px,4vw,44px) 0 0"><div class="w">
- <div class="meta">
-  <div><span>Product</span><b>PhonePe (concept)</b></div>
-  <div><span>Role</span><b>Sound designer, end-to-end</b></div>
-  <div><span>Scope</span><b>Brand study, earcon research, field recording and sound design</b></div>
-  <div><span>Context</span><b>Music Technology mid-semester assignment, IIT Kanpur</b></div>
-  <div><span>Tools</span><b>GarageBand, field recordings</b></div>
+<section class="metaband"><div class="w">
+ <div class="meta wide">
+  <div><span>Role</span><b>Sonic branding, brand research and field recording</b></div>
+  <div><span>Context</span><b>Music Technology (Sonic branding) mid-semester assignment, IIT Kanpur</b></div>
+  <div><span>Tools</span><b>Ableton, GarageBand, H4n Pro field recorder</b></div>
+  <div><span>Outcome</span><b>A sonic identity for PhonePe: earcons for payment received, payment successful and message sent, scored into a re-cut of the Remittances ad.</b></div>
  </div>
 </div></section>
 
@@ -510,7 +512,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 <section class="sec" id="rescore"><div class="w">
  <span class="eyebrow">Before and after</span>
  <h2>Same 45 seconds of film, a new soundtrack.</h2>
- <p class="b">The picture is untouched; I composed the new score and sound design in GarageBand. Switch the soundtrack while it plays: the payment sound lands on the cut to the phone, and the PhonePe sting closes the film.</p>
+ <p class="b">The picture is untouched; I composed the new score and its sonic branding in GarageBand. Switch the soundtrack while it plays: the payment sound lands on the cut to the phone, and the PhonePe sting closes the film.</p>
  <div class="film wide" id="film2"></div>
  <p class="credit wide">Picture: PhonePe, Remittances TV commercial, original soundtrack by PhonePe and its creative partners. Re-score and earcons: Bhargav Ram, composed in GarageBand. Academic concept, not affiliated with PhonePe.</p>
  <div class="key"><span><i style="background:#C9B3EE"></i>Original</span><span><i style="background:var(--pp)"></i>Re-score</span><span><i style="background:var(--yel);height:10px;width:10px;border-radius:50%"></i>My earcons</span></div>
