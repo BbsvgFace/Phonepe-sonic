@@ -499,12 +499,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </ul>
 </div></section>
 
-<footer><div class="w in">
- <div class="br"><div class="lg">Bhargav Ram</div><p class="tl">Product designer working across interfaces, systems and end-to-end flows.</p></div>
- <div><h5>This project</h5><ul><li><a href="#brand">The brand</a></li><li><a href="#research">Research</a></li><li><a href="#ad">Ad analysis</a></li><li><a href="#hunt">Sound hunt</a></li><li><a href="#sounds">The sounds</a></li></ul></div>
- <div><h5>Elsewhere</h5><ul><li><a href="https://bhargavramch.com">Portfolio</a></li><li><button id="mail" data-e="bhargavramdesignr@gmail.com">Email: bhargavramdesignr@gmail.com</button></li><li><a href="#top">Back to top</a></li></ul></div>
- <p class="cr">This is a self-directed sound design concept made for a Music Technology course at IIT Kanpur and is not affiliated with PhonePe.</p>
-</div></footer>
 
 <script>
 {
@@ -659,8 +653,6 @@ svg.addEventListener('pointerleave',()=>{hx=null;drawChart()});
 svg.addEventListener('click',e=>{const x=e.clientX-svg.getBoundingClientRect().left;f2.seek((x-svg._pl)/(svg._W-svg._pl-6)*48.36);f2.play()});
 f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttribute('x1',svg._X(t));ph.setAttribute('x2',svg._X(t))}});
 
-/* email copy */
-$('#mail').addEventListener('click',async e=>{const b=e.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.e);b.textContent='Copied'}catch(_){}setTimeout(()=>b.textContent=t,1400)});
 }
 </script>
 </body>
