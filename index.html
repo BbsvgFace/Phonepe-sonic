@@ -250,9 +250,18 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .gear{display:flex;align-items:center;gap:clamp(20px,3vw,36px);margin:28px 0 8px;padding:18px clamp(20px,3vw,32px) 18px 18px;background:#F4F6F9;border-radius:20px;max-width:640px}
 .gear img{width:auto;height:clamp(150px,18vw,200px);flex:none;filter:drop-shadow(0 14px 18px rgba(14,16,20,.22));margin:-34px 0 -6px}
 .gear .scream{cursor:pointer;pointer-events:auto;transform-origin:50% 90%}
-.gear .scream.yell{animation:yell .55s cubic-bezier(.3,.7,.3,1)}
-@keyframes yell{0%{rotate:0deg}15%{rotate:-7deg;scale:1.05}35%{rotate:6deg}55%{rotate:-4deg}75%{rotate:2deg}100%{rotate:0deg;scale:1}}
-@media(prefers-reduced-motion:reduce){.gear .scream.yell{animation:none}}
+.gear .scream{transition:filter .35s ease}
+.gear .scream.lit{filter:drop-shadow(0 0 10px rgba(90,170,255,.85)) drop-shadow(0 0 28px rgba(90,170,255,.55)) drop-shadow(0 14px 18px rgba(14,16,20,.22))}
+.gear .scream.ign{animation:ign .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes ign{0%{translate:0 0}20%{translate:-1.5px 0}40%{translate:1.5px 0}60%{translate:-1px 0}80%{translate:1px 0}100%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.gear .scream.ign{animation:none}}
+.wilhelm{margin-top:clamp(56px,7vw,80px);padding:clamp(28px,4vw,40px);border-radius:20px;background:#0d0b11;color:#fff;text-align:center}
+.wilhelm .wq{font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.3}
+.wilhelm .wt{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.62);margin:8px auto 0;max-width:460px}
+.wbtn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;border:0;border-radius:99px;padding:12px 22px 12px 16px;background:#fff;color:#0d0b11;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s,background .2s}
+.wbtn:hover{transform:translateY(-1px)}
+.wbtn svg{width:14px;height:14px}
+.wbtn.on{background:linear-gradient(120deg,#5F259F 0%,#9b6be0 55%,#FFC21A 100%);color:#fff;animation:ign .5s}
 .gear figcaption{display:flex;flex-direction:column;gap:4px}
 .gear .gk{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .gear b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink)}
@@ -699,6 +708,11 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
   <li><a href="https://www.auxnyc.com/case-studies/verizon-audio-branding">AUX: Verizon audio branding</a></li>
   <li>PhonePe: Remittances TV commercial, original soundtrack</li>
  </ul>
+ <div class="wilhelm">
+  <p class="wq">Before you go, want to hear the Wilhelm scream?</p>
+  <p class="wt">A stock scream from the 1950s that sound designers have been hiding in films ever since.</p>
+  <button class="wbtn" type="button"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg><span>Yes, play it</span></button>
+ </div>
 </div></section>
 
 
@@ -953,8 +967,14 @@ svg.addEventListener('pointerleave',()=>{hx=null;drawChart()});
 svg.addEventListener('click',e=>{const x=e.clientX-svg.getBoundingClientRect().left;f2.seek((x-svg._pl)/(svg._W-svg._pl-6)*48.36);f2.play()});
 f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttribute('x1',svg._X(t));ph.setAttribute('x2',svg._X(t))}});
 
-/* recorder easter egg */
-{const r=document.querySelector('.gear .scream');if(r){let a=null,last=0;const go=()=>{const n=performance.now();if(n-last<900)return;last=n;if(!a){a=new Audio('media/wilhelm.mp3');a.volume=.8}if(cur){cur.a.pause();cur.end&&cur.end();cur=null}a.currentTime=0;a.play().catch(()=>{});r.classList.remove('yell');void r.offsetWidth;r.classList.add('yell')};r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()});r.addEventListener('click',go)}}
+/* recorder easter egg: lightsaber */
+{const r=document.querySelector('.gear .scream');if(r){const mk=f=>{const a=new Audio('media/'+f);a.preload='none';a.volume=.85;return a};let on,off,full,t=0;const stopAll=()=>[on,off,full].forEach(a=>a&&a.pause());const kill=()=>{if(cur){cur.a.pause();cur.end&&cur.end();cur=null}};
+ const glow=ms=>{r.classList.remove('ign');void r.offsetWidth;r.classList.add('lit','ign');clearTimeout(t);if(ms)t=setTimeout(()=>r.classList.remove('lit'),ms)};
+ r.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;kill();stopAll();on=on||mk('saber-on.mp3');on.currentTime=0;on.play().catch(()=>{});glow(0)});
+ r.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;const was=on&&!on.paused;stopAll();r.classList.remove('lit');if(was){off=off||mk('saber-off.mp3');off.currentTime=0;off.play().catch(()=>{})}});
+ r.addEventListener('click',e=>{if(e.pointerType==='mouse'&&on&&!on.paused)return;kill();stopAll();full=full||mk('saber.mp3');full.currentTime=0;full.play().catch(()=>{});glow(5400)});}}
+/* Wilhelm scream */
+{const b=document.querySelector('.wbtn');if(b){let a=null;b.addEventListener('click',()=>{if(cur){cur.a.pause();cur.end&&cur.end();cur=null}if(!a){a=new Audio('media/wilhelm.mp3');a.volume=.85;a.addEventListener('ended',()=>{b.classList.remove('on');b.querySelector('span').textContent='Play it again'})}a.currentTime=0;a.play().catch(()=>{});b.classList.add('on');b.querySelector('span').textContent='Aaaaaah!'})}}
 
 /* motion */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
