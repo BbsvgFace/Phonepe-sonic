@@ -632,7 +632,7 @@ const BWbig=['optimistic','big and small aspirations','joyous bursts of colour &
 const wordMake=big=>({cw:200,cls:(w,i)=>'word '+cols[i%cols.length]+(big.includes(w)?' big':''),html:w=>w.replace(/&/g,'&amp;')});
 /* orbiting words (brand words around India, money words around a dotted globe) */
 function Orbit(G,opt){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const ga=Math.PI*(3-Math.sqrt(5));const tilt=-.32,ct=Math.cos(tilt),st=Math.sin(tilt);
- let els=[],P=[],ws=[],rot=0,vel=RM?0:.0035,drag=null,vis=false,hover=false,raf=0,W=0,H=0;
+ const SPD=opt.speed||.0035;let els=[],P=[],ws=[],rot=0,vel=RM?0:SPD,drag=null,vis=false,hover=false,raf=0,W=0,H=0;
  let cv=null,cx=null,SP=[];if(opt.sphere){cv=document.createElement('canvas');cv.className='sph';G.appendChild(cv);cx=cv.getContext('2d');const n=420;for(let i=0;i<n;i++){const y=1-(i+.5)/n*2,r=Math.sqrt(1-y*y),t=ga*i;SP.push([Math.cos(t)*r,y,Math.sin(t)*r])}}
  const size=()=>{W=G.clientWidth;H=G.clientHeight;ws=els.map(e=>e.offsetWidth);if(cv){const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0)}};
  const set=(words,big)=>{els.forEach(e=>e.remove());const cols=['#FFC21A','#1EA83C','#3D74E8','#F08A24','#5F259F'];
@@ -640,7 +640,7 @@ function Orbit(G,opt){const RM=matchMedia('(prefers-reduced-motion: reduce)').ma
    d.addEventListener('pointerenter',()=>{hover=true;d.classList.add('on')});d.addEventListener('pointerleave',()=>{hover=false;d.classList.remove('on')});G.appendChild(d);return d});
   const N=els.length;P=els.map((_,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=ga*i;return [Math.cos(t)*r,y*.82,Math.sin(t)*r]});size();frame()};
  const rotp=(p,c,s)=>{const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,y=p[1];return [x,y*ct-z*st,y*st+z*ct]};
- function frame(){raf=0;if(!drag&&!hover)rot+=vel;if(!drag&&!RM)vel+=(.0035-vel)*.02;const c=Math.cos(rot),s=Math.sin(rot);const rx=W*(W<600?.46:.42),ry=H*.44;
+ function frame(){raf=0;if(!drag&&!hover)rot+=vel;if(!drag&&!RM)vel+=(SPD-vel)*.02;const c=Math.cos(rot),s=Math.sin(rot);const rx=W*(W<600?.46:.42),ry=H*.44;
   if(cx){cx.clearRect(0,0,W,H);const R=Math.min(W,H)*(W<600?.3:.33);const c2=Math.cos(rot*.6),s2=Math.sin(rot*.6);for(const p of SP){const q=rotp(p,c2,s2),k=(q[2]+1)/2;cx.globalAlpha=.08+k*.62;cx.fillStyle='#5F259F';cx.beginPath();cx.arc(W/2+q[0]*R,H/2+q[1]*R,1.1+k*1.5,0,6.283);cx.fill()}cx.globalAlpha=1}
   for(let i=0;i<els.length;i++){const q=rotp(P[i],c,s),k=(q[2]+1)/2,e=els[i],sc=.62+k*.5,hw=(ws[i]||0)*sc/2+8;const px=Math.max(hw,Math.min(W-hw,W/2+q[0]*rx));
    e.style.transform=`translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${(H/2+q[1]*ry).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;e.style.opacity=(.22+k*.78).toFixed(2);e.style.zIndex=q[2]>0?3:1}
@@ -655,7 +655,7 @@ function Orbit(G,opt){const RM=matchMedia('(prefers-reduced-motion: reduce)').ma
 Orbit($('#globe'),{}).set(BW,BWbig);
 const MW=[['Money','Security','Speed','Wallet','Reliable','Friendly','Crypto','Exchange','Notes','Coins','Trust','Bank transfer','How much is it?','UPI','Services','Transfer'],['How does money make me feel?','Relaxed','Freedom','Warm','Content','Grateful','Ambitious','Trustworthy','Reliable','Confident','Safe','Secure','Happy','Wealthy','Worthy']];
 const MB=[['Money','Notes','Coins','Trust'],['How does money make me feel?','Ambitious','Trustworthy','Secure','Wealthy']];
-const MO=Orbit($('#mglobe'),{sphere:true});
+const MO=Orbit($('#mglobe'),{sphere:true,speed:.0013});
 const setM=i=>{MO.set(MW[i],MB[i]);$$('#money .tabs button').forEach(b=>{const on=+b.dataset.m===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
 $$('#money .tabs button').forEach(b=>b.addEventListener('click',()=>setM(+b.dataset.m)));setM(0);
 /* sound hunt: hover an object to hear it */
