@@ -170,6 +170,27 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .page .sig svg{width:30px;height:20px}
 @media(max-width:700px){.nbpair{grid-template-columns:1fr;gap:30px}.page{padding-left:52px}.page li{font-size:16.5px}}
 
+
+/* motion: reveal on scroll, staggered grids, hero entrance, progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:80;background:linear-gradient(90deg,#5F259F,#9b6be0 60%,#FFC21A);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.rv{opacity:0;translate:0 18px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;translate:0 0}
+.rv.zoom img,.rv.zoom video{scale:1.045;transition:scale 1.6s cubic-bezier(.2,.7,.2,1)}
+.rv.zoom.in img,.rv.zoom.in video{scale:1}
+.stg>*{opacity:0}
+.stg.in>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 55ms)}
+@keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+.hero .hbadge,.hero h1,.hero .ct p,.hero .beam,.hero .phoneimg{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .ct p{animation-delay:.16s}
+.hero .beam:nth-child(1){animation-delay:.26s}.hero .beam:nth-child(2){animation-delay:.34s}.hero .beam:nth-child(3){animation-delay:.42s}
+.hero .phoneimg{animation-delay:.5s;animation-duration:1.2s}
+.page{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.page:hover{transform:rotate(0deg) translateY(-3px);box-shadow:0 1px 2px rgba(14,16,20,.08),0 24px 40px -14px rgba(14,16,20,.28)}
+.snd{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.snd:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(14,16,20,.28)}
+.rule,.lg3 .l,.stats>div,.logos>div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.rule:hover,.lg3 .l:hover,.stats>div:hover,.logos>div:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(14,16,20,.25)}
+@media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;translate:none;transition:none}.rv.zoom img,.rv.zoom video{scale:1}.stg>*{opacity:1}.stg.in>*{animation:none}.hero .hbadge,.hero h1,.hero .ct p,.hero .beam,.hero .phoneimg{animation:none}.prog{display:none}}
 /* learnings rules */
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .rule{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
@@ -365,6 +386,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 </head>
 <body>
 
+<div class="prog" id="prog" aria-hidden="true"></div>
 <nav id="nav"><div class="in">
  <a class="lg" href="https://bhargavramch.com">Bhargav Ram</a>
  <div class="lk" id="lk"><a href="#brand">Brand</a><a href="#research">Research</a><a href="#ad">Ad</a><a href="#hunt">Sound hunt</a><a href="#sounds">Sounds</a></div>
@@ -397,10 +419,10 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <h2>One of India’s most used payment apps, with a brand that always moves forwards and upwards.</h2>
  <p class="b"><b>PhonePe</b> is one of India’s most used and trusted digital payment apps. In May 2021, it crossed 1.14 billion UPI transactions, translating to a whopping 47.7% share of the total UPI market in India. Its registered user base, in June 2021, includes over thirty crore Indians and over two crore merchants.</p>
  <div class="stats">
-  <div><b>1.14 bn</b><span>UPI transactions in May 2021</span></div>
-  <div><b>47.7%</b><span>share of the total UPI market</span></div>
-  <div><b>30 cr+</b><span>registered users, June 2021</span></div>
-  <div><b>2 cr+</b><span>merchants</span></div>
+  <div><b data-n="1.14" data-dp="2" data-s=" bn">1.14 bn</b><span>UPI transactions in May 2021</span></div>
+  <div><b data-n="47.7" data-dp="1" data-s="%">47.7%</b><span>share of the total UPI market</span></div>
+  <div><b data-n="30" data-dp="0" data-s=" cr+">30 cr+</b><span>registered users, June 2021</span></div>
+  <div><b data-n="2" data-dp="0" data-s=" cr+">2 cr+</b><span>merchants</span></div>
  </div>
  <figure class="mk wide"><img loading="lazy" decoding="async" src="img/beam.jpg" alt="The Beam: PhonePe's logo riding a green pill shape, beside colourful beam compositions"><figcaption class="credit">Image: PhonePe brand guidelines.</figcaption></figure>
  <div class="beamtx"><span class="step">The Beam</span>
@@ -767,7 +789,7 @@ const bright=c=>c<1500?'warm':c<4000?'bright':'metallic';
 const wave=(w,p,on,off)=>{const n=w.length||1,bw=100/n;return `<svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">${w.map((v,i)=>{const h=Math.max(1.5,Math.sqrt(v)*40);return `<rect x="${(i*bw+bw*.15).toFixed(2)}" y="${(22-h/2).toFixed(2)}" width="${(bw*.7).toFixed(2)}" height="${h.toFixed(2)}" rx="${(bw*.3).toFixed(2)}" fill="${i/n<p?on:off}"/>`}).join('')}</svg>`};
 const wcol=s=>s.sp==='xl'?['#FFC21A','rgba(255,255,255,.35)']:['#5F259F','#D5D9E2'];
 function renderKit(f){const list=KIT.filter(s=>f==='all'||(f==='final'?s.fin:!s.fin));
- $('#kit').innerHTML=list.map(s=>{const u=(window.UI||{})[s.k]||{wave:[],dur:0,cent:0},[on,off]=wcol(s);return `<article class="snd ${s.sp} ${s.fin?'final':''}" data-k="${s.k}"><div class="top"><span class="ic">${icon(s.ic)}</span><span class="tag ${s.fin?'':'x'}">${s.fin?'Final':'Exploration'}</span></div><h4>${s.n}</h4><div class="m">${u.dur.toFixed(1)} s · ${bright(u.cent)} · ${s.notes}</div>${s.src?`<div class="from"><span><b>Inspired from</b>${s.src[0]}</span></div>`:''}<div class="wv">${wave(u.wave,0,on,off)}</div><div class="bot"><button class="rnd" aria-label="Play ${s.n}">${IC.play}</button>${s.cue?`<button class="ctx" data-cue="${s.cue}">In the ad at ${fmt(s.cue)} →</button>`:''}</div></article>`}).join('');
+ $('#kit').innerHTML=list.map(s=>{const u=(window.UI||{})[s.k]||{wave:[],dur:0,cent:0},[on,off]=wcol(s);return `<article class="snd ${s.sp} ${s.fin?'final':''}" data-k="${s.k}" style="--i:${list.indexOf(s)}"><div class="top"><span class="ic">${icon(s.ic)}</span><span class="tag ${s.fin?'':'x'}">${s.fin?'Final':'Exploration'}</span></div><h4>${s.n}</h4><div class="m">${u.dur.toFixed(1)} s · ${bright(u.cent)} · ${s.notes}</div>${s.src?`<div class="from"><span><b>Inspired from</b>${s.src[0]}</span></div>`:''}<div class="wv">${wave(u.wave,0,on,off)}</div><div class="bot"><button class="rnd" aria-label="Play ${s.n}">${IC.play}</button>${s.cue?`<button class="ctx" data-cue="${s.cue}">In the ad at ${fmt(s.cue)} →</button>`:''}</div></article>`}).join('');
  $$('#kit .snd').forEach(el=>{const s=KIT.find(x=>x.k===el.dataset.k),u=(window.UI||{})[s.k]||{wave:[]},[on,off]=wcol(s),b=el.querySelector('.rnd'),wv=el.querySelector('.wv');
   b.addEventListener('click',()=>{$$('#kit .rnd').forEach(x=>x.innerHTML=IC.play);b.innerHTML=IC.pause;playSrc('media/'+s.f,p=>wv.innerHTML=wave(u.wave,p,on,off),()=>{b.innerHTML=IC.play;wv.innerHTML=wave(u.wave,0,on,off)})});
   const c=el.querySelector('.ctx');c&&c.addEventListener('click',()=>{document.getElementById('rescore').scrollIntoView();f2.seek(+c.dataset.cue-1.5);f2.play()})})}
@@ -794,6 +816,28 @@ let hq=0;svg.addEventListener('pointermove',e=>{hx=e.clientX-svg.getBoundingClie
 svg.addEventListener('pointerleave',()=>{hx=null;drawChart()});
 svg.addEventListener('click',e=>{const x=e.clientX-svg.getBoundingClientRect().left;f2.seek((x-svg._pl)/(svg._W-svg._pl-6)*48.36);f2.play()});
 f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttribute('x1',svg._X(t));ph.setAttribute('x2',svg._X(t))}});
+
+/* motion */
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const single=['.sec .eyebrow','.sec h2','.sec p.b','.sec .quote','.beamtx'];
+ const zoom=['.mk','.film','.pz','.slab'];
+ const grids=['.stats','.rules','.lg3','.logos','.kit','.huntgrid','.nbpair'];
+ const blocks=['.globe','.voices','.cmp'];
+ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');obs.unobserve(t);if(t._count)t._count()}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ const add=(el,cls)=>{if(el.closest('.hero')||el.classList.contains('rv')||el.classList.contains('stg'))return;cls.split(' ').forEach(c=>el.classList.add(c));obs.observe(el)};
+ if(!RM){
+  document.querySelectorAll(single.join(',')).forEach(el=>add(el,'rv'));
+  document.querySelectorAll(zoom.join(',')).forEach(el=>add(el,'rv'));
+  document.querySelectorAll(blocks.join(',')).forEach(el=>add(el,'rv'));
+  document.querySelectorAll(grids.join(',')).forEach(el=>{[...el.children].forEach((c,i)=>{if(!c.style.getPropertyValue('--i'))c.style.setProperty('--i',i)});add(el,'stg')});
+  // siblings inside a section stagger slightly
+  document.querySelectorAll('.sec .w').forEach(w=>{let k=0;[...w.children].forEach(c=>{if(c.classList.contains('rv')){c.style.setProperty('--d',Math.min(k,4)*60+'ms');k++}})});
+ }
+ // stat count-up
+ const st=document.querySelector('.stats');if(st){st._count=()=>{if(RM)return;st.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,dp=+b.dataset.dp,sf=b.dataset.s,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300),v=n*(1-Math.pow(1-k,3));b.textContent=v.toFixed(dp)+sf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};if(RM)st.classList.add('in')}
+ // reading progress
+ const pg=document.getElementById('prog');let q=0;const upd=()=>{q=0;const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});upd();
+}
 
 }
 </script>
