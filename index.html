@@ -241,6 +241,11 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .extlink:hover{border-color:var(--pp);color:var(--pp)}
 .extlink svg{width:14px;height:14px}
 .mapfig{max-width:720px;margin-inline:auto}
+.daw img{border-radius:14px}
+.chap{background:#0d0b11;color:#fff;padding:clamp(72px,10vw,128px) 0}
+.chap .eyebrow{color:#b98cf0}
+.chap h2{color:#fff;font-size:clamp(34px,4.6vw,56px);font-weight:600}
+.chap p.b{color:rgba(255,255,255,.72);margin-top:14px;max-width:560px}
 .mapfig img{box-shadow:none}
 /* learnings rules */
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -341,6 +346,21 @@ html.lock nav{display:none}
 .ab button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:99px;min-height:38px;font-size:13.5px;font-weight:500}
 .ab button.on{background:#fff;color:#0d0b11}
 #film2 .ab button[data-k="1"].on{background:linear-gradient(120deg,#5F259F 0%,#9b6be0 55%,#FFC21A 100%);color:#fff;box-shadow:0 4px 18px rgba(155,107,224,.5)}
+.ctl .xs{display:flex;gap:6px;margin-left:auto}
+.ctl .xs button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none;transition:background .2s}
+.ctl .xs button:hover{background:rgba(255,255,255,.24)}
+.ctl .xs svg{width:16px;height:16px}
+.dim{position:fixed;inset:0;z-index:150;background:rgba(8,6,12,.82);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.dim.on{opacity:1}
+.dim.click{pointer-events:auto;cursor:zoom-out}
+.film.lit{position:relative;z-index:160}
+.lift{position:relative;z-index:160;background:#fff;border-radius:14px;box-shadow:0 0 0 14px #fff}
+.film.focus{position:fixed;z-index:160;left:50%;top:50%;margin:0;translate:-50% -50%!important;width:min(1320px,94vw,calc((100dvh - 110px) * 2.353));opacity:1!important;transition:none;box-shadow:0 40px 120px rgba(0,0,0,.6);animation:fin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fin{from{opacity:0;scale:.96}}
+.film:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000;width:100%;height:100%;translate:none!important}
+.film:fullscreen video{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto;object-fit:contain}
+.film:fullscreen .ctl{background:#0d0b11}
+@media(prefers-reduced-motion:reduce){.dim{transition:none}.film.focus{animation:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px;min-height:40px;color:var(--body);text-align:left}
 .chip b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
@@ -445,7 +465,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav id="nav"><div class="in">
  <a class="lg" href="https://bhargavramch.com">Bhargav Ram</a>
- <div class="lk" id="lk"><a href="#brand">Brand</a><a href="#research">Research</a><a href="#ad">Ad</a><a href="#hunt">Sound hunt</a><a href="#sounds">Sounds</a></div>
+ <div class="lk" id="lk"><a href="#brand">Brand</a><a href="#research">Research</a><a href="#hunt">Sound hunt</a><a href="#sounds">Sounds</a><a href="#film">Ad film</a></div>
  <a class="nb" href="#sounds">Hear the sounds</a>
 </div></nav>
 
@@ -469,7 +489,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </dl>
 </div></section>
 
-<!-- 01 -->
 <section class="sec" id="brand"><div class="w">
  <span class="eyebrow">Meet PhonePe</span>
  <h2>One of India’s most used payment apps, with a brand that always moves forwards and upwards.</h2>
@@ -487,7 +506,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <p class="src">codesign.in/codesign-projects/moving-ahead-together</p>
 </div></section>
 
-<!-- 02 brand words -->
 <section class="sec alt" id="words"><div class="w">
  <span class="eyebrow">What the brand already says</span>
  <h2>Before making a single sound, I collected the words the visual identity was built on.</h2>
@@ -499,7 +517,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <figure class="mk wide"><img loading="lazy" decoding="async" src="img/brand-world.jpg" alt="PhonePe brand world: the logo, Beam shapes in yellow, orange, green and blue, and an illustrated hand holding a phone"><figcaption class="credit">Image: PhonePe brand identity by Codesign, <a href="https://www.codesign.in/codesign-projects/moving-ahead-together">codesign.in</a>.</figcaption></figure>
 </div></section>
 
-<!-- 03 earcon -->
 <section class="sec" id="research"><div class="w">
  <span class="eyebrow">What is an earcon?</span>
  <h2>A brief, distinctive sound that tells you something just happened.</h2>
@@ -517,7 +534,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </div>
 </div></section>
 
-<!-- 04 references -->
 <section class="sec alt" id="refcases"><div class="w">
  <span class="eyebrow">Secondary research</span>
  <h2>How AUX gave a kitchen and a phone network a voice.</h2>
@@ -541,7 +557,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <p class="src">auxnyc.com/case-studies/ge-profile-audio-branding · auxnyc.com/case-studies/verizon-audio-branding</p>
 </div></section>
 
-<!-- 05 learnings -->
 <section class="sec" id="learned"><div class="w">
  <span class="eyebrow">So… what did I learn?</span>
  <h2>Every kind of event has its own shape of sound.</h2>
@@ -554,8 +569,57 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </div>
 </div></section>
 
-<!-- 06 ad -->
-<section class="sec alt" id="ad"><div class="w">
+<section class="sec alt" id="apps"><div class="w">
+ <span class="eyebrow">Other payment apps</span>
+ <h2>I went through the sonic identity of all these apps.</h2>
+ <div class="logos">
+  <div><img loading="lazy" decoding="async" src="img/logo-gpay.jpg" alt="Google Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-paytm.jpg" alt="Paytm"></div><div><img loading="lazy" decoding="async" src="img/logo-paypal.jpg" alt="PayPal"></div>
+  <div><img loading="lazy" decoding="async" src="img/logo-applepay.png" alt="Apple Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-slice.jpg" alt="slice"></div><div><img loading="lazy" decoding="async" src="img/logo-cred.png" alt="CRED"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="money"><div class="w">
+ <span class="eyebrow">Money</span>
+ <h2>What money is, and how money makes me feel.</h2>
+ <div class="tabs" role="tablist"><button class="on" data-m="0" role="tab" aria-selected="true">Money</button><button data-m="1" role="tab" aria-selected="false">How does money make me feel?</button></div>
+ <div class="globe wide" id="mglobe" aria-label="Money words orbiting a dotted globe, and feelings orbiting a dotted human head"><span class="gh">Drag to spin</span></div>
+</div></section>
+
+<section class="sec alt" id="heritage"><div class="w">
+ <span class="eyebrow">Heritage (sound scape)</span>
+ <h2>From kaudi shells to digital money.</h2>
+ <p class="b">Currency in India has undergone a remarkable transformation, evolving alongside its rich cultural and historical developments—from the use of <b>Kaudi shells</b> to the rise of <b>digital money</b>. My objective was to explore the history of currency in depth and reflect different historical eras through my soundscape.</p>
+ <figure class="mk mapfig"><img loading="lazy" decoding="async" src="img/currency-map.jpg" alt="A winding road of Indian currency from phooti kaudi and kaudi shells through dumri, dhela, pie, paisa and anna coins up to the one rupee"></figure>
+</div></section>
+
+<section class="sec" id="hunt"><div class="w">
+ <span class="eyebrow">Sound hunting / Foley</span>
+ <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
+ <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
+ <p class="b howto">Play the recordings below like a sampler. <b>Click any pad once to turn the sound on</b>, then hover over a pad (or tap it on a phone) to hear that object; play it again for the next take. On a keyboard, press <kbd>1</kbd>–<kbd>0</kbd>, <kbd>Q</kbd>, <kbd>W</kbd> and <kbd>E</kbd> to play the pads in order.</p>
+ <div class="sampler wide" id="bo" aria-label="Foley sampler: play the recordings">
+  <div class="smp-top">
+   <div class="screen"><span class="led" id="led"></span><div class="scr-l"><span class="scr-k" id="scrK">Foley sampler</span><b id="scrN">Hover a pad to hear it</b><span id="scrT">13 objects · 40 takes · click once to turn sound on</span></div><canvas id="scope" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="pads" id="pads"></div>
+ </div>
+ <h3 style="margin-top:56px">In the session</h3>
+ <p class="b" style="margin-top:8px">Cash, coins in hand, coins on granite, coin drops and the temple bell, cut and layered in Ableton.</p>
+ <figure class="mk wide daw" style="margin-top:20px"><img loading="lazy" decoding="async" src="img/daw-session.jpg" alt="Ableton session with dozens of recorded clips: cash, coins, coins in hand, coins on granite, coin drops, temple bell"></figure>
+</div></section>
+
+<section class="sec alt" id="sounds"><div class="w">
+ <span class="eyebrow">The sounds</span>
+ <h2>Three earcons made the final set.</h2>
+ <p class="b">Payment received, payment successful and message sent. The other five were explorations along the way.</p>
+ <div class="tabs" role="tablist"><button class="on" data-f="all">All 8</button><button data-f="final">Final set</button><button data-f="explore">Explorations</button></div>
+ <div class="kit wide" id="kit"></div>
+ <p class="src">Length, notes and brightness are measured from the exported WAV files. Brightness is the spectral centroid: lower reads warmer, higher reads more metallic.</p>
+</div></section>
+
+<div class="chap" id="film"><div class="w"><span class="eyebrow">From earcons to film</span><h2>The ad film</h2><p class="b">With the earcons made, we turned to the assignment: redesigning the sound of a PhonePe ad.</p></div></div>
+
+<section class="sec" id="ad"><div class="w">
  <span class="eyebrow">Ad analysis · The assignment</span>
  <h2>Our assignment was to redesign the sound of this PhonePe ad: a love story told in two instruments.</h2>
  <p class="b">It’s a story where the wife is sitting next to the mother in law and <b>her speech is restricted to nods</b>. the husband sends money as a gift to her yet she is <b>unable to act out her happiness</b> due to the mother in law. so instead she uses a different way to express her love. similarly the man may not be able to get the response he wants, but she gives it via a different language. The AD feels like it shows that phone pe <b>breaks down barriers of people regardless of language, distance and culture.</b></p>
@@ -575,59 +639,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  </ul>
 </div></section>
 
-<!-- 07 apps -->
-<section class="sec" id="apps"><div class="w">
- <span class="eyebrow">Other payment apps</span>
- <h2>I went through the sonic identity of all these apps.</h2>
- <div class="logos">
-  <div><img loading="lazy" decoding="async" src="img/logo-gpay.jpg" alt="Google Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-paytm.jpg" alt="Paytm"></div><div><img loading="lazy" decoding="async" src="img/logo-paypal.jpg" alt="PayPal"></div>
-  <div><img loading="lazy" decoding="async" src="img/logo-applepay.png" alt="Apple Pay"></div><div><img loading="lazy" decoding="async" src="img/logo-slice.jpg" alt="slice"></div><div><img loading="lazy" decoding="async" src="img/logo-cred.png" alt="CRED"></div>
- </div>
-</div></section>
-
-<!-- 08 money -->
-<section class="sec alt" id="money"><div class="w">
- <span class="eyebrow">Money</span>
- <h2>What money is, and how money makes me feel.</h2>
- <div class="tabs" role="tablist"><button class="on" data-m="0" role="tab" aria-selected="true">Money</button><button data-m="1" role="tab" aria-selected="false">How does money make me feel?</button></div>
- <div class="globe wide" id="mglobe" aria-label="Money words orbiting a dotted globe, and feelings orbiting a dotted human head"><span class="gh">Drag to spin</span></div>
-</div></section>
-
-<!-- 09 heritage -->
-<section class="sec" id="heritage"><div class="w">
- <span class="eyebrow">Heritage (sound scape)</span>
- <h2>From kaudi shells to digital money.</h2>
- <p class="b">Currency in India has undergone a remarkable transformation, evolving alongside its rich cultural and historical developments—from the use of <b>Kaudi shells</b> to the rise of <b>digital money</b>. My objective was to explore the history of currency in depth and reflect different historical eras through my soundscape.</p>
- <figure class="mk mapfig"><img loading="lazy" decoding="async" src="img/currency-map.jpg" alt="A winding road of Indian currency from phooti kaudi and kaudi shells through dumri, dhela, pie, paisa and anna coins up to the one rupee"></figure>
-</div></section>
-
-<!-- 10 hunt -->
-<section class="sec alt" id="hunt"><div class="w">
- <span class="eyebrow">Sound hunting / Foley</span>
- <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
- <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
- <p class="b howto">Play the recordings below like a sampler. <b>Click any pad once to turn the sound on</b>, then hover over a pad (or tap it on a phone) to hear that object; play it again for the next take. On a keyboard, press <kbd>1</kbd>–<kbd>0</kbd>, <kbd>Q</kbd>, <kbd>W</kbd> and <kbd>E</kbd> to play the pads in order.</p>
- <div class="sampler wide" id="bo" aria-label="Foley sampler: play the recordings">
-  <div class="smp-top">
-   <div class="screen"><span class="led" id="led"></span><div class="scr-l"><span class="scr-k" id="scrK">Foley sampler</span><b id="scrN">Hover a pad to hear it</b><span id="scrT">13 objects · 40 takes · click once to turn sound on</span></div><canvas id="scope" aria-hidden="true"></canvas></div>
-  </div>
-  <div class="pads" id="pads"></div>
- </div>
-</div></section>
-
-
-<!-- 12 sounds -->
-<section class="sec alt" id="sounds"><div class="w">
- <span class="eyebrow">The sounds</span>
- <h2>Three earcons made the final set.</h2>
- <p class="b">Payment received, payment successful and message sent. The other five were explorations along the way.</p>
- <div class="tabs" role="tablist"><button class="on" data-f="all">All 8</button><button data-f="final">Final set</button><button data-f="explore">Explorations</button></div>
- <div class="kit wide" id="kit"></div>
- <p class="src">Length, notes and brightness are measured from the exported WAV files. Brightness is the spectral centroid: lower reads warmer, higher reads more metallic.</p>
-</div></section>
-
-<!-- 13 rescore -->
-<section class="sec" id="rescore"><div class="w">
+<section class="sec alt" id="rescore"><div class="w">
  <span class="eyebrow">Before and after</span>
  <h2>Ad sound redesign</h2>
  <div class="film wide" id="film2"></div>
@@ -647,7 +659,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <p class="src">Loudness is RMS in 100 ms windows from both soundtracks, each normalised to the same peak. Click the chart to jump the film.</p>
 </div></section>
 
-<section class="sec alt" id="refs" style="padding-bottom:var(--gap)"><div class="w">
+<section class="sec" id="refs" style="padding-bottom:var(--gap)"><div class="w">
  <h3>References</h3>
  <ul class="refs">
   <li><a href="https://www.codesign.in/codesign-projects/moving-ahead-together">Codesign: PhonePe, Moving ahead together</a></li>
@@ -661,12 +673,12 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const IC={play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z"/></svg>'};
+const IC={focus:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="3.5" width="13" height="9" rx="1.6"/><path d="M5 6.5h6M5 9.5h4" stroke-linecap="round"/></svg>',unfocus:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',fs:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg>',play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z"/></svg>'};
 const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
 
 /* nav highlight */
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#lk a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['brand','research','ad','hunt','sounds'].forEach(id=>navObs.observe(document.getElementById(id)));
+['brand','research','hunt','sounds','film'].forEach(id=>navObs.observe(document.getElementById(id)));
 
 /* single-sound player */
 let cur=null;
@@ -824,8 +836,9 @@ function PZ(el){const src=el.dataset.src;el.innerHTML=`<div class="st"><img load
 $$('.pz').forEach(PZ);
 
 /* film: one video, swappable soundtracks */
-function Film(root,tracks,marks){
- root.innerHTML=`<video src="media/film.mp4" muted playsinline preload="none" poster="img/hero.jpg"></video><div class="ctl"><button class="pp" aria-label="Play">${IC.play}</button><span class="t">0:00 / 0:48</span><div class="bar" role="slider" aria-label="Seek" tabindex="0"><i></i>${(marks||[]).map(m=>`<span class="mk2" style="left:${m.t/48.36*100}%" title="${m.l}"></span>`).join('')}</div>${tracks.length>1?`<div class="ab" role="group" aria-label="Soundtrack">${tracks.map((t,i)=>`<button class="${i===tracks.length-1?'on':''}" data-k="${i}">${t.l}</button>`).join('')}</div>`:''}</div>`;
+const Dim=(()=>{const el=document.createElement('div');el.className='dim';document.body.appendChild(el);const on=new Map();return{el,set(r,a,c){if(a)on.set(r,c);else on.delete(r);el.classList.toggle('on',on.size>0);el.classList.toggle('click',[...on.values()].some(Boolean))}}})();
+function Film(root,tracks,marks,opts={}){
+ root.innerHTML=`<video src="media/film.mp4" muted playsinline preload="none" poster="img/hero.jpg"></video><div class="ctl"><button class="pp" aria-label="Play">${IC.play}</button><span class="t">0:00 / 0:48</span><div class="bar" role="slider" aria-label="Seek" tabindex="0"><i></i>${(marks||[]).map(m=>`<span class="mk2" style="left:${m.t/48.36*100}%" title="${m.l}"></span>`).join('')}</div>${tracks.length>1?`<div class="ab" role="group" aria-label="Soundtrack">${tracks.map((t,i)=>`<button class="${i===tracks.length-1?'on':''}" data-k="${i}">${t.l}</button>`).join('')}</div>`:''}<div class="xs"><button class="fo" aria-label="Focus view" title="Focus view">${IC.focus}</button><button class="fs" aria-label="Full screen" title="Full screen">${IC.fs}</button></div></div>`;
  const v=root.querySelector('video'),btn=root.querySelector('.pp'),bar=root.querySelector('.bar'),fill=bar.querySelector('i'),tm=root.querySelector('.t');
  const auds=tracks.map(t=>{const a=new Audio();a.preload='none';a.dataset.src='media/'+t.f;return a});const ld=a=>{if(!a.src)a.src=a.dataset.src;return a};let k=tracks.length-1;const ls=[];const A=()=>ld(auds[k]);
  const sync=()=>{const a=A();if(v.currentTime<(a.duration||99)-.05){if(Math.abs(a.currentTime-v.currentTime)>.12)a.currentTime=v.currentTime;if(!v.paused&&a.paused)a.play().catch(()=>{})}};
@@ -840,11 +853,22 @@ function Film(root,tracks,marks){
  bar.addEventListener('pointerdown',e=>{bar.setPointerCapture(e.pointerId);fx(e);bar.onpointermove=fx});bar.addEventListener('pointerup',()=>bar.onpointermove=null);
  bar.addEventListener('keydown',e=>{if(e.key==='ArrowRight')seek(v.currentTime+2);if(e.key==='ArrowLeft')seek(v.currentTime-2)});
  root.querySelectorAll('.ab button').forEach(b=>b.addEventListener('click',()=>{const was=!v.paused;A().pause();k=+b.dataset.k;root.querySelectorAll('.ab button').forEach(x=>x.classList.toggle('on',x===b));A().currentTime=v.currentTime;if(was)A().play().catch(()=>{})}));
+ /* focus: dim the page while playing, focus view, full screen */
+ const fo=root.querySelector('.fo'),fsb=root.querySelector('.fs');let vis=false,foc=false,ph=null;
+ const light=()=>{const on=foc||(!v.paused&&vis&&!document.fullscreenElement);root.classList.toggle('lit',on&&!foc);(opts.lift||[]).forEach(el=>el.classList.toggle('lift',on&&!foc));Dim.set(root,on,foc)};
+ new IntersectionObserver(es=>{vis=es[0].intersectionRatio>=.55;light()},{threshold:[0,.55,1]}).observe(root);
+ v.addEventListener('play',light);v.addEventListener('pause',light);
+ const focus=on=>{if(on===foc)return;foc=on;if(on){ph=document.createElement('div');ph.className='film-ph';ph.style.height=root.offsetHeight+'px';ph.style.marginTop=getComputedStyle(root).marginTop;root.before(ph);root.classList.add('focus');fo.innerHTML=IC.unfocus;fo.setAttribute('aria-label','Exit focus view');fo.title='Exit focus view';btn.focus({preventScroll:true})}else{root.classList.remove('focus');ph&&ph.remove();ph=null;fo.innerHTML=IC.focus;fo.setAttribute('aria-label','Focus view');fo.title='Focus view'}light()};
+ fo.onclick=()=>focus(!foc);
+ fsb.onclick=()=>{if(document.fullscreenElement===root){document.exitFullscreen();return}if(root.requestFullscreen){focus(false);root.requestFullscreen().catch(()=>focus(true))}else focus(true)};
+ document.addEventListener('fullscreenchange',()=>{const f=document.fullscreenElement===root;fsb.setAttribute('aria-label',f?'Exit full screen':'Full screen');fsb.title=f?'Exit full screen':'Full screen';light()});
+ Dim.el.addEventListener('click',()=>foc&&focus(false));
+ addEventListener('keydown',e=>{if(!foc)return;if(e.key==='Escape')focus(false);else if(e.key===' '&&!/button|input/i.test(e.target.tagName)){e.preventDefault();btn.onclick()}});
  return {seek,play,onTime:f=>ls.push(f)};
 }
 const f1=Film($('#film1'),[{l:'Original',f:'orig.mp3'}],[{t:13,l:'Music plays at the mention of PhonePe'}]);
 const CUES=[{t:12.72,l:'Payment received'},{t:44.11,l:'Payment successful'}];
-const f2=Film($('#film2'),[{l:'Original',f:'orig.mp3'},{l:'Re-score',f:'new.mp3'}],CUES);
+const f2=Film($('#film2'),[{l:'Original',f:'orig.mp3'},{l:'Re-score',f:'new.mp3'}],CUES,{lift:[$('#chart').closest('.fig')]});
 
 /* sound kit: bento */
 const ICO={
