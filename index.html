@@ -193,18 +193,18 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 @media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;translate:none;transition:none}.rv.zoom img,.rv.zoom video{scale:1}.stg>*{opacity:1}.stg.in>*{animation:none}.hero .hbadge,.hero h1,.hero .ct p,.hero .beam,.hero .phoneimg{animation:none}.prog{display:none}}
 /* foley sampler */
 .sampler{margin-top:clamp(28px,4vw,44px);background:linear-gradient(180deg,#221c2c,#141118);border-radius:28px;padding:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -28px rgba(20,0,50,.55);color:#fff}
-.smp-top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;margin-bottom:14px}
-.screen{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#6d34b4,#3a1466 70%);border-radius:16px;padding:16px 18px;min-height:108px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 10px 30px rgba(0,0,0,.25)}
+.smp-top{margin-bottom:14px}
+.screen{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#6d34b4,#3a1466 70%);border-radius:16px;padding:16px 18px;min-height:108px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 10px 30px rgba(0,0,0,.25)}
 .scr-l{display:flex;flex-direction:column;gap:3px;min-width:0}
 .scr-k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c9a7f5}
 .screen b{font:600 22px/1.2 var(--H);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #scrT{font-size:13px;color:rgba(255,255,255,.7)}
 #scope{width:100%;height:76px;display:block}
 .smp-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:#1c1724;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.led{width:10px;height:10px;border-radius:50%;background:#3a3344;box-shadow:inset 0 1px 1px rgba(0,0,0,.5);transition:background .15s,box-shadow .15s}
+.led{position:absolute;right:14px;top:14px;width:10px;height:10px;border-radius:50%;background:#3a3344;box-shadow:inset 0 1px 1px rgba(0,0,0,.5);transition:background .15s,box-shadow .15s}
 .led.on{background:#FFC21A;box-shadow:0 0 12px #FFC21A}
 .smp-hint{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.62)}
-kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:5px;background:#2c2537;border:1px solid rgba(255,255,255,.12);border-bottom-width:2px;font:600 11px/1 var(--F);color:#fff}
+kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;background:#fff;border:1px solid var(--line);border-bottom-width:2px;font:600 12px/1 var(--F);color:var(--ink);vertical-align:1px}
 .pads{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .pad{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:16px 8px 12px;background:linear-gradient(180deg,#f7f4fc,#ebe6f3);color:var(--ink);box-shadow:0 4px 0 #b9b2c6,0 6px 14px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,background .2s;cursor:pointer;min-width:0}
 .pad:hover{background:linear-gradient(180deg,#fff,#f1ecf8)}
@@ -220,7 +220,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .pad .tk i.on{background:var(--pp)}
 .pad.mute{opacity:.55}
 .pad img[src$=".jpg"]{mix-blend-mode:multiply}
-@media(max-width:900px){.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.smp-top{grid-template-columns:1fr}.smp-side{display:none}}
+@media(max-width:900px){.pads{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.sampler{padding:12px;border-radius:22px}.screen{grid-template-columns:1fr;min-height:0}.screen b{font-size:18px}#scope{height:48px}.pads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad .key{display:none}.pad img,.pad .art,.pad .bm{height:56px}}
 @media(prefers-reduced-motion:reduce){.pad,.led{transition:none}}
 /* definition card */
@@ -604,10 +604,10 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Sound hunting / Foley</span>
  <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
  <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
+ <p class="b howto">Play the recordings below like a sampler. <b>Click any pad once to turn the sound on</b>, then hover over a pad (or tap it on a phone) to hear that object; play it again for the next take. On a keyboard, press <kbd>1</kbd>–<kbd>0</kbd>, <kbd>Q</kbd>, <kbd>W</kbd> and <kbd>E</kbd> to play the pads in order.</p>
  <div class="sampler wide" id="bo" aria-label="Foley sampler: play the recordings">
   <div class="smp-top">
-   <div class="screen"><div class="scr-l"><span class="scr-k" id="scrK">Foley sampler</span><b id="scrN">Hover a pad to hear it</b><span id="scrT">13 objects · 40 takes · click once to turn sound on</span></div><canvas id="scope" aria-hidden="true"></canvas></div>
-   <div class="smp-side"><span class="led" id="led"></span><span class="smp-hint">Play it from your keyboard<br><kbd>1</kbd>–<kbd>0</kbd> <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></span></div>
+   <div class="screen"><span class="led" id="led"></span><div class="scr-l"><span class="scr-k" id="scrK">Foley sampler</span><b id="scrN">Hover a pad to hear it</b><span id="scrT">13 objects · 40 takes · click once to turn sound on</span></div><canvas id="scope" aria-hidden="true"></canvas></div>
   </div>
   <div class="pads" id="pads"></div>
  </div>
