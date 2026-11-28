@@ -169,13 +169,29 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .note.anim{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),transform .18s}
 .note.word{font:600 16px/1.2 var(--H);white-space:nowrap;padding:18px 16px 14px}
 .note.word.big{font-size:20px}
-.note.obj{background:#fff;width:150px;text-align:center;padding:18px 12px 12px}
-.note.obj img{width:100%;height:96px;object-fit:contain;pointer-events:none}
+.note.obj{background:#fff;width:138px;text-align:center;padding:18px 12px 12px;transition:transform .18s,box-shadow .25s}
+.note.obj img,.note.obj .art{width:100%;height:96px;object-fit:contain;pointer-events:none;display:grid;place-items:center}
+.note.obj .art svg{height:100%;width:auto}
 .note.obj b{display:block;font:600 14px/1.2 var(--H);margin-top:8px}
 .note.obj .bm{height:96px;display:grid;place-items:center}
+.note.obj .tk{display:flex;justify-content:center;gap:4px;margin-top:7px;font-size:11px;color:var(--faint);min-height:6px}
+.note.obj .tk i{width:6px;height:6px;border-radius:50%;background:#D5D9E2;transition:background .2s}
+.note.obj .tk i.on{background:var(--pp)}
+.note.obj .tn{display:block;font-size:11.5px;line-height:1.3;color:var(--body);margin-top:4px;min-height:15px}
+.note.obj:hover{transform:rotate(0) translateY(-4px)}
+.note.obj.playing{box-shadow:0 0 0 2px var(--pp),0 14px 30px -10px rgba(95,37,159,.45);animation:ring 1s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 2px var(--pp),0 0 0 0 rgba(95,37,159,.35)}100%{box-shadow:0 0 0 2px var(--pp),0 0 0 14px rgba(95,37,159,0)}}
+.note.obj.mute{opacity:.7}
+.bd-btns{display:flex;gap:6px;pointer-events:auto}
+.snd-btn{display:inline-flex;align-items:center;gap:6px}
+.snd-btn svg{width:15px;height:15px}
+.snd-btn.on{background:var(--pp);border-color:var(--pp);color:#fff}
+.snd-btn.nudge{animation:nudge .5s}
+@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.note.obj.playing{animation:none}}
 .note.obj .bm i{display:block;width:80%;height:30px;border-radius:99px;background:linear-gradient(90deg,var(--pp),#b98cf0);transform:rotate(-45deg)}
 .n-y{background:#FFF0A6}.n-l{background:#E5DBFF}.n-p{background:#FFD5DD}.n-b{background:#D3E6FF}.n-g{background:#D4F1DA}.n-o{background:#FFDFC0}
-@media(max-width:600px){.note.obj{width:112px}.note.obj img,.note.obj .bm{height:70px}.note.word{font-size:14px}.note.word.big{font-size:16px}}
+@media(max-width:600px){.note.obj{width:112px}.note.obj img,.note.obj .bm,.note.obj .art{height:70px}.bd-hint{display:none}.note.word{font-size:14px}.note.word.big{font-size:16px}}
 
 /* globe */
 .globe{position:relative;margin-top:clamp(28px,4vw,44px);height:clamp(460px,52vw,600px);border-radius:24px;background:radial-gradient(50% 50% at 50% 50%,#fff 0%,#F7F3FC 60%,#F4F6F9 100%);border:1px solid var(--line);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;contain:layout paint}
@@ -468,7 +484,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Which sounds did I hunt?</span>
  <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
  <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
- <div class="board wide" id="bo"><div class="bd-ui"><span class="bd-hint">Drag the objects around :D</span><button class="bd-rs" data-tidy="bo">Tidy up</button></div></div>
+ <div class="board wide" id="bo"><div class="bd-ui"><span class="bd-hint">Turn sound on, then hover an object to hear it</span><span class="bd-btns"><button class="bd-rs snd-btn" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Turn sound on</span></button><button class="bd-rs" data-tidy="bo">Tidy up</button></span></div></div>
 </div></section>
 
 
@@ -587,8 +603,48 @@ const MB=[['Money','Notes','Coins','Trust'],['How does money make me feel?','Amb
 const MO=Orbit($('#mglobe'),{sphere:true});
 const setM=i=>{MO.set(MW[i],MB[i]);$$('#money .tabs button').forEach(b=>{const on=+b.dataset.m===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
 $$('#money .tabs button').forEach(b=>b.addEventListener('click',()=>setM(+b.dataset.m)));setM(0);
-const OBJ=[{n:'Cards',i:'obj-card.png'},{n:'Locks',i:'obj-lock.png'},{n:'Bell',i:'obj-bell.png'},{n:'Kaudi',i:'obj-kaudi.jpg'},{n:'Notes',i:'obj-notes.png'},{n:'Book',i:'obj-book.png'},{n:'Beam?',i:''}];
-boards.bo=Board($('#bo'),OBJ,{cw:170,cls:()=>'obj',html:o=>(o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:'<div class="bm"><i></i></div>')+`<b>${o.n}</b>`});
+/* sound hunt: hover an object to hear it */
+const ART={
+ coins:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="78" rx="30" ry="7" fill="#000" opacity=".08"/><g stroke="#9a6b00" stroke-width="2"><ellipse cx="48" cy="66" rx="26" ry="9" fill="#e7b416"/><rect x="22" y="56" width="52" height="10" fill="#f3c437" stroke="none"/><ellipse cx="48" cy="56" rx="26" ry="9" fill="#f7d35b"/><rect x="22" y="44" width="52" height="12" fill="#f3c437" stroke="none"/><ellipse cx="48" cy="44" rx="26" ry="9" fill="#ffe08a"/></g><text x="48" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b00" font-family="sans-serif">₹1</text></svg>',
+ ball:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="84" rx="26" ry="5" fill="#000" opacity=".08"/><circle cx="48" cy="50" r="32" fill="#dff1ff" stroke="#8fb9dd" stroke-width="2"/><path d="M16 50h64" stroke="#8fb9dd" stroke-width="2"/><g stroke="#9a6b00" stroke-width="1.5"><ellipse cx="38" cy="66" rx="9" ry="4" fill="#f3c437"/><ellipse cx="56" cy="70" rx="9" ry="4" fill="#ffe08a"/><ellipse cx="50" cy="60" rx="9" ry="4" fill="#e7b416"/></g><path d="M30 34a22 22 0 0 1 14-10" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',
+ drop:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="86" rx="20" ry="4" fill="#000" opacity=".08"/><path d="M48 10C38 28 24 42 24 58a24 24 0 0 0 48 0C72 42 58 28 48 10z" fill="#4aa3f0"/><path d="M36 60a12 12 0 0 0 10 12" stroke="#cfe8ff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',
+ cycle:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="80" rx="28" ry="5" fill="#000" opacity=".08"/><rect x="44" y="62" width="8" height="16" rx="2" fill="#5a6070"/><path d="M20 62a28 28 0 0 1 56 0z" fill="#c9ced8" stroke="#8a91a0" stroke-width="2"/><circle cx="48" cy="30" r="5" fill="#8a91a0"/><path d="M30 48a20 20 0 0 1 10-12" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M74 34c6 4 8 10 8 16M80 26c8 6 10 14 10 22" stroke="#5F259F" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+ pipe:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="80" rx="34" ry="5" fill="#000" opacity=".08"/><g transform="rotate(-20 48 48)"><rect x="10" y="38" width="62" height="20" fill="#e8eaee" stroke="#a3a9b7" stroke-width="2"/><ellipse cx="10" cy="48" rx="5" ry="10" fill="#c9ced8" stroke="#a3a9b7" stroke-width="2"/><rect x="70" y="34" width="16" height="28" rx="4" fill="#3d74e8"/></g></svg>',
+ phone:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="88" rx="20" ry="4" fill="#000" opacity=".08"/><rect x="28" y="8" width="40" height="76" rx="8" fill="#15121b"/><rect x="31" y="14" width="34" height="62" rx="4" fill="#5F259F"/><circle cx="48" cy="40" r="10" fill="#fff"/><path d="M43 40l3.5 3.5L53 37" stroke="#1EA83C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="56" width="20" height="4" rx="2" fill="#c9a7f5"/></svg>'};
+const H='media/hunt/';
+const OBJ=[
+ {n:'Cards',i:'obj-card.png',t:[['falling','credit-cards-falling-1'],['falling, take 2','credit-cards-falling-2'],['falling, take 3','credit-cards-falling-3']]},
+ {n:'Coins',a:'coins',t:[['in hand','coins-in-hand-3'],['on granite','coins-on-granite-1'],['on wood','coins-on-wood-2-1'],['on carpet','coins-on-carpet-2'],['falling at a temple','coins-fall-temple-2']]},
+ {n:'Notes',i:'obj-notes.png',t:[['ruffling','money-notes-ruffling-1'],['ruffling, take 2','money-notes-ruffling-2'],['ruffling, take 3','money-notes-ruffling-3']]},
+ {n:'Locks',i:'obj-lock.png',t:[['lock','lock-sound-2-1'],['lock, take 2','lock-sound-2-2'],['lock, take 3','lock-sound-2-3']]},
+ {n:'Temple bell',i:'obj-bell.png',t:[['bell','temple-bell-1'],['bell, take 2','temple-bell-2'],['second bell','temple-bell-3-1'],['second bell, take 2','temple-bell-3-2']]},
+ {n:'Book',i:'obj-book.png',t:[['shutting','books-and-paper-shutting-close-1'],['shutting, take 2','books-and-paper-shutting-close-2'],['shutting, take 3','books-and-paper-shutting-close-3']]},
+ {n:'Kaudi',i:'obj-kaudi.jpg',t:[]},
+ {n:'Coin ball',a:'ball',t:[['coins in a plastic ball','coins-in-plastic-ball-1'],['shaken','coins-in-plastic-ball-3'],['opening the ball','open-ball-coins-1'],['opening, take 2','open-ball-coins-2']]},
+ {n:'Droplet',a:'drop',t:[['droplet','droplet-1'],['droplet, take 2','droplet-2'],['droplet, take 3','droplet-3']]},
+ {n:'Cycle bell',a:'cycle',t:[['tring','cycle-tring-1'],['tring, take 2','cycle-tring-2'],['tring, take 3','cycle-tring-3']]},
+ {n:'PVC pipe',a:'pipe',t:[['pipe with a plastic end','pvc-pipe-with-plastic-end-1'],['take 2','pvc-pipe-with-plastic-end-2'],['take 3','pvc-pipe-with-plastic-end-3']]},
+ {n:'Beam?',a:'beam',t:[['woosh','woosh-1'],['woosh, take 2','woosh-2'],['woosh, take 3','woosh-3']]},
+ {n:'A typical transaction',a:'phone',t:[['today’s PhonePe sound','typical-transaction-1'],['take 2','typical-transaction-2'],['take 3','typical-transaction-3']]}];
+const art=o=>o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:o.a==='beam'?'<div class="bm"><i></i></div>':`<div class="art">${ART[o.a]}</div>`;
+boards.bo=Board($('#bo'),OBJ,{cw:170,cls:o=>'obj'+(o.t.length?'':' mute'),html:o=>art(o)+`<b>${o.n}</b><span class="tk">${o.t.length?o.t.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'not recorded yet'}</span><span class="tn">${o.t.length?o.t[0][0]:''}</span>`});
+{const bo=$('#bo'),btn=$('#snd'),hint=$('#bo .bd-hint');let AX=null,on=false,last=null;const buf={},idx=OBJ.map(()=>0);
+ const ctx=()=>AX||(AX=new (window.AudioContext||window.webkitAudioContext)());
+ const load=f=>buf[f]||(buf[f]=fetch(H+f+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx().decodeAudioData(a,res,rej))).catch(()=>null));
+ const setOn=v=>{on=v;btn.classList.toggle('on',v);btn.querySelector('span').textContent=v?'Sound on':'Turn sound on';hint.textContent=v?'Hover an object to hear it · drag them around :D':'Turn sound on, then hover an object to hear it';if(v){ctx().resume();OBJ.forEach(o=>o.t.forEach(t=>load(t[1])))}};
+ btn.addEventListener('click',()=>setOn(!on));
+ const play=async(card,i)=>{const o=OBJ[i];if(!o.t.length)return;if(!on){btn.classList.add('nudge');setTimeout(()=>btn.classList.remove('nudge'),600);return}
+  const k=idx[i];idx[i]=(k+1)%o.t.length;card.querySelectorAll('.tk i').forEach((d,j)=>d.classList.toggle('on',j===k));card.querySelector('.tn').textContent=o.t[k][0];
+  const b=await load(o.t[k][1]);if(!b)return;const c=ctx();if(last){try{last.g.gain.setTargetAtTime(0,c.currentTime,.06);last.s.stop(c.currentTime+.3)}catch(e){}}
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g).connect(c.destination);s.start();last={s,g};
+  card.classList.add('playing');clearTimeout(card._t);card._t=setTimeout(()=>card.classList.remove('playing'),b.duration*1000)};
+ bo.querySelectorAll('.note').forEach((card,i)=>{let down=null;
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!e.buttons)play(card,i)});
+  card.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+  card.addEventListener('pointerup',e=>{if(down&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){if(!on)setOn(true);play(card,i)}down=null});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!on)setOn(true);play(card,i)}})});
+ requestAnimationFrame(()=>boards.bo.tidy());
+}
 $$('[data-tidy]').forEach(b=>b.addEventListener('click',()=>boards[b.dataset.tidy].tidy()));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>Object.values(boards).forEach(b=>b.tidy()),200)});
 
