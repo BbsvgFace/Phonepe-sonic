@@ -191,6 +191,38 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .rule,.lg3 .l,.stats>div,.logos>div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 .rule:hover,.lg3 .l:hover,.stats>div:hover,.logos>div:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(14,16,20,.25)}
 @media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;translate:none;transition:none}.rv.zoom img,.rv.zoom video{scale:1}.stg>*{opacity:1}.stg.in>*{animation:none}.hero .hbadge,.hero h1,.hero .ct p,.hero .beam,.hero .phoneimg{animation:none}.prog{display:none}}
+/* foley sampler */
+.sampler{margin-top:clamp(28px,4vw,44px);background:linear-gradient(180deg,#221c2c,#141118);border-radius:28px;padding:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -28px rgba(20,0,50,.55);color:#fff}
+.smp-top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;margin-bottom:14px}
+.screen{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#6d34b4,#3a1466 70%);border-radius:16px;padding:16px 18px;min-height:108px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 10px 30px rgba(0,0,0,.25)}
+.scr-l{display:flex;flex-direction:column;gap:3px;min-width:0}
+.scr-k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c9a7f5}
+.screen b{font:600 22px/1.2 var(--H);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scrT{font-size:13px;color:rgba(255,255,255,.7)}
+#scope{width:100%;height:76px;display:block}
+.smp-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:#1c1724;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.led{width:10px;height:10px;border-radius:50%;background:#3a3344;box-shadow:inset 0 1px 1px rgba(0,0,0,.5);transition:background .15s,box-shadow .15s}
+.led.on{background:#FFC21A;box-shadow:0 0 12px #FFC21A}
+.smp-hint{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.62)}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:5px;background:#2c2537;border:1px solid rgba(255,255,255,.12);border-bottom-width:2px;font:600 11px/1 var(--F);color:#fff}
+.pads{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.pad{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:16px 8px 12px;background:linear-gradient(180deg,#f7f4fc,#ebe6f3);color:var(--ink);box-shadow:0 4px 0 #b9b2c6,0 6px 14px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,background .2s;cursor:pointer;min-width:0}
+.pad:hover{background:linear-gradient(180deg,#fff,#f1ecf8)}
+.pad.hit{transform:translateY(3px);box-shadow:0 1px 0 #b9b2c6,0 3px 8px rgba(0,0,0,.35)}
+.pad.playing{background:linear-gradient(180deg,#fff,#efe6fb);box-shadow:0 4px 0 #8a5ad0,0 0 0 2px #9b6be0,0 0 26px rgba(155,107,224,.55)}
+.pad .key{position:absolute;left:8px;top:7px;font:600 10.5px/1 var(--F);color:#8c8499;background:rgba(14,16,20,.06);border-radius:5px;padding:3px 5px}
+.pad img,.pad .art,.pad .bm{width:100%;height:72px;object-fit:contain;display:grid;place-items:center;pointer-events:none}
+.pad .art svg{height:100%;width:auto}
+.pad .bm i{display:block;width:70%;max-width:80px;height:24px;border-radius:99px;background:linear-gradient(90deg,var(--pp),#b98cf0);transform:rotate(-45deg)}
+.pad b{font:600 13px/1.2 var(--H);text-align:center;margin-top:4px}
+.pad .tk{display:flex;gap:4px;font-size:10.5px;color:var(--faint);min-height:6px}
+.pad .tk i{width:5px;height:5px;border-radius:50%;background:#cfc8da}
+.pad .tk i.on{background:var(--pp)}
+.pad.mute{opacity:.55}
+.pad img[src$=".jpg"]{mix-blend-mode:multiply}
+@media(max-width:900px){.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.smp-top{grid-template-columns:1fr}.smp-side{display:none}}
+@media(max-width:560px){.sampler{padding:12px;border-radius:22px}.screen{grid-template-columns:1fr;min-height:0}.screen b{font-size:18px}#scope{height:48px}.pads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad .key{display:none}.pad img,.pad .art,.pad .bm{height:56px}}
+@media(prefers-reduced-motion:reduce){.pad,.led{transition:none}}
 /* learnings rules */
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .rule{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
@@ -544,7 +576,13 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Sound hunting / Foley</span>
  <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
  <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
- <div class="board hunt wide" id="bo"><div class="bd-ui"><span class="bd-hint">Turn sound on, then hover an object to hear it</span><span class="bd-btns"><button class="bd-rs snd-btn" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Turn sound on</span></button></span></div></div>
+ <div class="sampler wide" id="bo" aria-label="Foley sampler: play the recordings">
+  <div class="smp-top">
+   <div class="screen"><div class="scr-l"><span class="scr-k" id="scrK">Foley sampler</span><b id="scrN">Hover a pad to hear it</b><span id="scrT">13 objects · 40 takes · click once to turn sound on</span></div><canvas id="scope" aria-hidden="true"></canvas></div>
+   <div class="smp-side"><span class="led" id="led"></span><span class="smp-hint">Play it from your keyboard<br><kbd>1</kbd>–<kbd>0</kbd> <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></span></div>
+  </div>
+  <div class="pads" id="pads"></div>
+ </div>
 </div></section>
 
 
@@ -682,26 +720,35 @@ const OBJ=[
  {n:'Beam?',a:'beam',t:[['woosh','woosh-1'],['woosh, take 2','woosh-2'],['woosh, take 3','woosh-3']]},
  {n:'A typical transaction',a:'phone',t:[['today’s PhonePe sound','typical-transaction-1'],['take 2','typical-transaction-2'],['take 3','typical-transaction-3']]}];
 const art=o=>o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:o.a==='beam'?'<div class="bm"><i></i></div>':`<div class="art">${ART[o.a]}</div>`;
-{const g=document.createElement('div');g.className='huntgrid';g.innerHTML=OBJ.map((o,i)=>`<div class="note obj${o.t.length?'':' mute'}" tabindex="0" style="--r:${(((i*37)%7)-3)*.6}deg">${(o=>art(o)+`<b>${o.n}</b><span class="tk">${o.t.length?o.t.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'not recorded yet'}</span><span class="tn">${o.t.length?o.t[0][0]:''}</span>`)(o)}</div>`).join('');$('#bo').appendChild(g);}
-{const bo=$('#bo'),btn=$('#snd'),hint=$('#bo .bd-hint');let AX=null,on=false,last=null;const buf={},idx=OBJ.map(()=>0);
- const ctx=()=>AX||(AX=new (window.AudioContext||window.webkitAudioContext)());
+{const KEYS=['1','2','3','4','5','6','7','8','9','0','q','w','e'];
+ const pads=$('#pads');pads.innerHTML=OBJ.map((o,i)=>`<button class="pad${o.t.length?'':' mute'}" data-i="${i}" aria-label="${o.n}${o.t.length?'':' (not recorded yet)'}"><span class="key">${KEYS[i].toUpperCase()}</span>${art(o)}<b>${o.n}</b><span class="tk">${o.t.length?o.t.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'not recorded yet'}</span></button>`).join('');
+ const sv=$('#scope'),cx=sv.getContext('2d'),N=$('#scrN'),T=$('#scrT'),K=$('#scrK'),led=$('#led');
+ let AX=null,AN=null,on=false,live=0,raf=0;const buf={},idx=OBJ.map(()=>0),voices=[];
+ const ctx=()=>{if(!AX){AX=new (window.AudioContext||window.webkitAudioContext)();AN=AX.createAnalyser();AN.fftSize=1024;AN.connect(AX.destination)}return AX};
  const load=f=>buf[f]||(buf[f]=fetch(H+f+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx().decodeAudioData(a,res,rej))).catch(()=>null));
- const setOn=v=>{on=v;btn.classList.toggle('on',v);btn.querySelector('span').textContent=v?'Sound on':'Turn sound on';hint.textContent=v?'Hover an object to hear it':'Turn sound on, then hover an object to hear it';if(v){ctx().resume();OBJ.forEach(o=>o.t.forEach(t=>load(t[1])))}};
- btn.addEventListener('click',()=>setOn(!on));
- const play=async(card,i)=>{const o=OBJ[i];if(!o.t.length)return;if(!on){btn.classList.add('nudge');setTimeout(()=>btn.classList.remove('nudge'),600);return}
-  const k=idx[i];idx[i]=(k+1)%o.t.length;card.querySelectorAll('.tk i').forEach((d,j)=>d.classList.toggle('on',j===k));card.querySelector('.tn').textContent=o.t[k][0];
-  const b=await load(o.t[k][1]);if(!b)return;const c=ctx();if(last){try{last.g.gain.setTargetAtTime(0,c.currentTime,.06);last.s.stop(c.currentTime+.3)}catch(e){}}
-  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g).connect(c.destination);s.start();last={s,g};
-  card.classList.add('playing');clearTimeout(card._t);card._t=setTimeout(()=>card.classList.remove('playing'),b.duration*1000)};
- bo.querySelectorAll('.note').forEach((card,i)=>{let down=null;
-  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!e.buttons)play(card,i)});
-  card.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-  card.addEventListener('pointerup',e=>{if(down&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){if(!on)setOn(true);play(card,i)}down=null});
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!on)setOn(true);play(card,i)}})});
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);sv.width=sv.clientWidth*d;sv.height=sv.clientHeight*d;cx.setTransform(d,0,0,d,0,0);idle()};
+ const idle=()=>{const W=sv.clientWidth,Hh=sv.clientHeight;cx.clearRect(0,0,W,Hh);cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,Hh/2);cx.lineTo(W,Hh/2);cx.stroke()};
+ new ResizeObserver(size).observe(sv);
+ const draw=()=>{raf=0;const W=sv.clientWidth,Hh=sv.clientHeight,a=new Uint8Array(AN.fftSize);AN.getByteTimeDomainData(a);cx.clearRect(0,0,W,Hh);
+  const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'#c9a7f5');g.addColorStop(1,'#FFC21A');cx.strokeStyle=g;cx.lineWidth=2;cx.beginPath();
+  for(let i=0;i<a.length;i++){const x=i/(a.length-1)*W,y=Hh/2+((a[i]-128)/128)*Hh*.46;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+  if(live>0)raf=requestAnimationFrame(draw);else idle()};
+ const unlock=()=>{if(on)return;on=true;ctx().resume();T.textContent='Hover or tap a pad · press again for the next take';OBJ.forEach(o=>o.t.forEach(t=>load(t[1])))};
+ const play=async(i)=>{const o=OBJ[i],pad=pads.children[i];pad.classList.remove('hit');void pad.offsetWidth;pad.classList.add('hit');
+  if(!o.t.length){K.textContent=o.n;N.textContent='Not recorded yet';T.textContent='Kaudi shells are next on the list';return}
+  if(!on){K.textContent=o.n;N.textContent='Click once to turn sound on';T.textContent='Browsers need one click before they play sound';return}
+  const k=idx[i];idx[i]=(k+1)%o.t.length;pad.querySelectorAll('.tk i').forEach((d,j)=>d.classList.toggle('on',j===k));
+  K.textContent=o.n;N.textContent=o.t[k][0].replace(/^./,c=>c.toUpperCase());T.textContent=`Take ${k+1} of ${o.t.length}`;
+  const b=await load(o.t[k][1]);if(!b)return;const c=ctx(),src=c.createBufferSource(),g=c.createGain();src.buffer=b;src.connect(g).connect(AN);
+  if(voices.length>=4){const v=voices.shift();try{v.g.gain.setTargetAtTime(0,c.currentTime,.05);v.s.stop(c.currentTime+.25)}catch(e){}}
+  const v={s:src,g};voices.push(v);src.onended=()=>{const n=voices.indexOf(v);if(n>=0)voices.splice(n,1);live--;if(!live){led.classList.remove('on');pad.classList.remove('playing')}};
+  src.start();live++;led.classList.add('on');pads.querySelectorAll('.playing').forEach(p=>p!==pad&&p.classList.remove('playing'));pad.classList.add('playing');clearTimeout(pad._t);pad._t=setTimeout(()=>pad.classList.remove('playing'),b.duration*1000);if(!raf)raf=requestAnimationFrame(draw)};
+ [...pads.children].forEach((pad,i)=>{let down=null;
+  pad.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&on&&!e.buttons)play(i)});
+  pad.addEventListener('click',()=>{const was=on;unlock();if(!was||!matchMedia('(hover:hover)').matches)play(i)});});
+ let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe($('#bo'));
+ addEventListener('keydown',e=>{if(!inView||e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test(e.target.tagName))return;const i=KEYS.indexOf(e.key.toLowerCase());if(i<0||e.repeat)return;e.preventDefault();unlock();play(i)});
 }
-$$('[data-tidy]').forEach(b=>b.addEventListener('click',()=>boards[b.dataset.tidy].tidy()));
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>Object.values(boards).forEach(b=>b.tidy()),200)});
-
 /* earcon rules with synth */
 let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
 const hz=n=>440*Math.pow(2,(n-69)/12);
@@ -821,7 +868,7 @@ f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttrib
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const single=['.sec .eyebrow','.sec h2','.sec p.b','.sec .quote','.beamtx'];
  const zoom=['.mk','.film','.pz','.slab'];
- const grids=['.stats','.rules','.lg3','.logos','.kit','.huntgrid','.nbpair'];
+ const grids=['.stats','.rules','.lg3','.logos','.kit','.pads','.nbpair'];
  const blocks=['.globe','.voices','.cmp'];
  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');obs.unobserve(t);if(t._count)t._count()}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
  const add=(el,cls)=>{if(el.closest('.hero')||el.classList.contains('rv')||el.classList.contains('stg'))return;cls.split(' ').forEach(c=>el.classList.add(c));obs.observe(el)};
