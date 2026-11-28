@@ -555,7 +555,6 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <p class="b">It’s a story where the wife is sitting next to the mother in law and <b>her speech is restricted to nods</b>. the husband sends money as a gift to her yet she is <b>unable to act out her happiness</b> due to the mother in law. so instead she uses a different way to express her love. similarly the man may not be able to get the response he wants, but she gives it via a different language. The AD feels like it shows that phone pe <b>breaks down barriers of people regardless of language, distance and culture.</b></p>
  <div class="film wide" id="film1"></div>
  <p class="credit wide">Film: PhonePe, Remittances TV commercial. Film, footage and original soundtrack belong to PhonePe and its creative partners, shown here for academic analysis only.</p>
- <div class="chips" id="chips1"></div>
  <div class="quote"><p>“At first i didn’t realize, that the lack of music was making no sense. but after observing the ad more closely, I realized that the music also played a role in the storytelling of the ad.”</p><cite>My notes, after 3–6 rewatches</cite></div>
  <p class="b">It played the role of 2 voices with different timbre’s yet what matters is that they match each other’s melodies. This understanding gave the ad more depth. But this concept took me atleast 3-6 rewatches to grasp.</p>
  <div class="voices">
@@ -832,9 +831,6 @@ function Film(root,tracks,marks){
  return {seek,play,onTime:f=>ls.push(f)};
 }
 const f1=Film($('#film1'),[{l:'Original',f:'orig.mp3'}],[{t:13,l:'Music plays at the mention of PhonePe'}]);
-const C1=[{t:0,l:'Harbour and home: different foleys for their backgrounds'},{t:13,l:'Music plays at the mention of phone pe'}];
-$('#chips1').innerHTML=C1.map((c,i)=>`<button class="chip" data-i="${i}"><b>${fmt(c.t)}</b>${c.l}</button>`).join('');
-$$('#chips1 .chip').forEach(b=>b.addEventListener('click',()=>{f1.seek(C1[+b.dataset.i].t);f1.play()}));
 const CUES=[{t:12.72,l:'Payment received'},{t:44.11,l:'Payment successful'}];
 const f2=Film($('#film2'),[{l:'Original',f:'orig.mp3'},{l:'Re-score',f:'new.mp3'}],CUES);
 
