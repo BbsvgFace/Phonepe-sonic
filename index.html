@@ -186,6 +186,10 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .note.obj.playing{box-shadow:0 0 0 2px var(--pp),0 14px 30px -10px rgba(95,37,159,.45);animation:ring 1s ease-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 2px var(--pp),0 0 0 0 rgba(95,37,159,.35)}100%{box-shadow:0 0 0 2px var(--pp),0 0 0 14px rgba(95,37,159,0)}}
 .note.obj.mute{opacity:.7}
+.board.hunt{height:auto;padding:64px 20px 24px;touch-action:auto}
+.huntgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:18px;justify-items:center}
+.huntgrid .note.obj{position:relative;left:auto;top:auto;cursor:pointer;width:100%;max-width:160px;touch-action:auto}
+@media(max-width:600px){.board.hunt{padding:56px 12px 16px}.huntgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .bd-btns{display:flex;gap:6px;pointer-events:auto}
 .snd-btn{display:inline-flex;align-items:center;gap:6px}
 .snd-btn svg{width:15px;height:15px}
@@ -193,7 +197,7 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .snd-btn.nudge{animation:nudge .5s}
 @keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.note.obj.playing{animation:none}}
-.note.obj .bm i{display:block;width:80%;height:30px;border-radius:99px;background:linear-gradient(90deg,var(--pp),#b98cf0);transform:rotate(-45deg)}
+.note.obj .bm i{display:block;width:80%;max-width:100px;height:30px;border-radius:99px;background:linear-gradient(90deg,var(--pp),#b98cf0);transform:rotate(-45deg)}
 .n-y{background:#FFF0A6}.n-l{background:#E5DBFF}.n-p{background:#FFD5DD}.n-b{background:#D3E6FF}.n-g{background:#D4F1DA}.n-o{background:#FFDFC0}
 @media(max-width:600px){.note.obj{width:112px}.note.obj img,.note.obj .bm,.note.obj .art{height:70px}.bd-hint{display:none}.note.word{font-size:14px}.note.word.big{font-size:16px}}
 
@@ -493,7 +497,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Sound hunting / Foley</span>
  <h2>I searched campus for the sound that would be the hero of my sonic identity.</h2>
  <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
- <div class="board wide" id="bo"><div class="bd-ui"><span class="bd-hint">Turn sound on, then hover an object to hear it</span><span class="bd-btns"><button class="bd-rs snd-btn" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Turn sound on</span></button><button class="bd-rs" data-tidy="bo">Tidy up</button></span></div></div>
+ <div class="board hunt wide" id="bo"><div class="bd-ui"><span class="bd-hint">Turn sound on, then hover an object to hear it</span><span class="bd-btns"><button class="bd-rs snd-btn" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Turn sound on</span></button></span></div></div>
 </div></section>
 
 
@@ -636,11 +640,11 @@ const OBJ=[
  {n:'Beam?',a:'beam',t:[['woosh','woosh-1'],['woosh, take 2','woosh-2'],['woosh, take 3','woosh-3']]},
  {n:'A typical transaction',a:'phone',t:[['today’s PhonePe sound','typical-transaction-1'],['take 2','typical-transaction-2'],['take 3','typical-transaction-3']]}];
 const art=o=>o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:o.a==='beam'?'<div class="bm"><i></i></div>':`<div class="art">${ART[o.a]}</div>`;
-boards.bo=Board($('#bo'),OBJ,{cw:170,cls:o=>'obj'+(o.t.length?'':' mute'),html:o=>art(o)+`<b>${o.n}</b><span class="tk">${o.t.length?o.t.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'not recorded yet'}</span><span class="tn">${o.t.length?o.t[0][0]:''}</span>`});
+{const g=document.createElement('div');g.className='huntgrid';g.innerHTML=OBJ.map((o,i)=>`<div class="note obj${o.t.length?'':' mute'}" tabindex="0" style="--r:${(((i*37)%7)-3)*.6}deg">${(o=>art(o)+`<b>${o.n}</b><span class="tk">${o.t.length?o.t.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'not recorded yet'}</span><span class="tn">${o.t.length?o.t[0][0]:''}</span>`)(o)}</div>`).join('');$('#bo').appendChild(g);}
 {const bo=$('#bo'),btn=$('#snd'),hint=$('#bo .bd-hint');let AX=null,on=false,last=null;const buf={},idx=OBJ.map(()=>0);
  const ctx=()=>AX||(AX=new (window.AudioContext||window.webkitAudioContext)());
  const load=f=>buf[f]||(buf[f]=fetch(H+f+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx().decodeAudioData(a,res,rej))).catch(()=>null));
- const setOn=v=>{on=v;btn.classList.toggle('on',v);btn.querySelector('span').textContent=v?'Sound on':'Turn sound on';hint.textContent=v?'Hover an object to hear it · drag them around :D':'Turn sound on, then hover an object to hear it';if(v){ctx().resume();OBJ.forEach(o=>o.t.forEach(t=>load(t[1])))}};
+ const setOn=v=>{on=v;btn.classList.toggle('on',v);btn.querySelector('span').textContent=v?'Sound on':'Turn sound on';hint.textContent=v?'Hover an object to hear it':'Turn sound on, then hover an object to hear it';if(v){ctx().resume();OBJ.forEach(o=>o.t.forEach(t=>load(t[1])))}};
  btn.addEventListener('click',()=>setOn(!on));
  const play=async(card,i)=>{const o=OBJ[i];if(!o.t.length)return;if(!on){btn.classList.add('nudge');setTimeout(()=>btn.classList.remove('nudge'),600);return}
   const k=idx[i];idx[i]=(k+1)%o.t.length;card.querySelectorAll('.tk i').forEach((d,j)=>d.classList.toggle('on',j===k));card.querySelector('.tn').textContent=o.t[k][0];
@@ -652,7 +656,6 @@ boards.bo=Board($('#bo'),OBJ,{cw:170,cls:o=>'obj'+(o.t.length?'':' mute'),html:o
   card.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   card.addEventListener('pointerup',e=>{if(down&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){if(!on)setOn(true);play(card,i)}down=null});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!on)setOn(true);play(card,i)}})});
- requestAnimationFrame(()=>boards.bo.tidy());
 }
 $$('[data-tidy]').forEach(b=>b.addEventListener('click',()=>boards[b.dataset.tidy].tidy()));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>Object.values(boards).forEach(b=>b.tidy()),200)});
