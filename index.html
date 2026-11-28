@@ -249,6 +249,10 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .daw img{border-radius:14px}
 .gear{display:flex;align-items:center;gap:clamp(20px,3vw,36px);margin:28px 0 8px;padding:18px clamp(20px,3vw,32px) 18px 18px;background:#F4F6F9;border-radius:20px;max-width:640px}
 .gear img{width:auto;height:clamp(150px,18vw,200px);flex:none;filter:drop-shadow(0 14px 18px rgba(14,16,20,.22));margin:-34px 0 -6px}
+.gear .scream{cursor:pointer;pointer-events:auto;transform-origin:50% 90%}
+.gear .scream.yell{animation:yell .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes yell{0%{rotate:0deg}15%{rotate:-7deg;scale:1.05}35%{rotate:6deg}55%{rotate:-4deg}75%{rotate:2deg}100%{rotate:0deg;scale:1}}
+@media(prefers-reduced-motion:reduce){.gear .scream.yell{animation:none}}
 .gear figcaption{display:flex;flex-direction:column;gap:4px}
 .gear .gk{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .gear b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink)}
@@ -615,7 +619,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Sound hunting / Foley</span>
  <h2>Hunting for the hero sound.</h2>
  <p class="b">I started my hunt around campus searching for sounds which would be the hero of my Sonic identity.</p>
- <figure class="gear"><img width="295" height="640" loading="lazy" decoding="async" src="img/h4n-pro.png" alt="Zoom H4n Pro handy recorder with its X/Y stereo microphones"><figcaption><span class="gk">Field recorder</span><b>Zoom H4n Pro</b><span class="gt">Every take in the sampler below was recorded on this handheld recorder, out around campus.</span></figcaption></figure>
+ <figure class="gear"><img class="scream" width="295" height="640" loading="lazy" decoding="async" src="img/h4n-pro.png" alt="Zoom H4n Pro handy recorder with its X/Y stereo microphones"><figcaption><span class="gk">Field recorder</span><b>Zoom H4n Pro</b><span class="gt">Every take in the sampler below was recorded on this handheld recorder, out around campus.</span></figcaption></figure>
  <p class="b howto">Play the recordings below like a sampler. <b>Click any pad once to turn the sound on</b>, then hover over a pad (or tap it on a phone) to hear that object; play it again for the next take. On a keyboard, press <kbd>1</kbd>–<kbd>0</kbd>, <kbd>Q</kbd>, <kbd>W</kbd> and <kbd>E</kbd> to play the pads in order.</p>
  <div class="sampler wide" id="bo" aria-label="Foley sampler: play the recordings">
   <div class="smp-top">
@@ -943,6 +947,9 @@ let hq=0;svg.addEventListener('pointermove',e=>{hx=e.clientX-svg.getBoundingClie
 svg.addEventListener('pointerleave',()=>{hx=null;drawChart()});
 svg.addEventListener('click',e=>{const x=e.clientX-svg.getBoundingClientRect().left;f2.seek((x-svg._pl)/(svg._W-svg._pl-6)*48.36);f2.play()});
 f2.onTime(t=>{pt=t;const ph=svg.querySelector('#ph');if(ph&&svg._X){ph.setAttribute('x1',svg._X(t));ph.setAttribute('x2',svg._X(t))}});
+
+/* recorder easter egg */
+{const r=document.querySelector('.gear .scream');if(r){let a=null,last=0;const go=()=>{const n=performance.now();if(n-last<900)return;last=n;if(!a){a=new Audio('media/wilhelm.mp3');a.volume=.8}if(cur){cur.a.pause();cur.end&&cur.end();cur=null}a.currentTime=0;a.play().catch(()=>{});r.classList.remove('yell');void r.offsetWidth;r.classList.add('yell')};r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()});r.addEventListener('click',go)}}
 
 /* motion */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
