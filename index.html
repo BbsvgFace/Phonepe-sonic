@@ -237,6 +237,7 @@ html.lock nav{display:none}
 .ab{display:inline-flex;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
 .ab button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:99px;min-height:38px;font-size:13.5px;font-weight:500}
 .ab button.on{background:#fff;color:#0d0b11}
+#film2 .ab button[data-k="1"].on{background:linear-gradient(120deg,#5F259F 0%,#9b6be0 55%,#FFC21A 100%);color:#fff;box-shadow:0 4px 18px rgba(155,107,224,.5)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px;min-height:40px;color:var(--body);text-align:left}
 .chip b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
@@ -299,6 +300,12 @@ html.lock nav{display:none}
 .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pp);background:#F0E9FA;border-radius:100px;padding:4px 10px}
 .tag.x{color:var(--body);background:#ECEEF2}
 .snd.xl .tag{background:#FFC21A;color:#2a2000}
+.from{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px}
+.from span{font-size:12.5px;line-height:1.45;color:var(--body)}
+.from b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:1px}
+.srcplay{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center}
+.srcplay:hover{border-color:var(--pp);color:var(--pp)}
+.srcplay svg{width:10px}
 @media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.snd.xl{grid-row:span 1}}
 @media(max-width:480px){.snd{padding:16px;min-height:190px}.snd.xl{padding:20px}}
 
@@ -726,18 +733,19 @@ const KIT=[
  {k:'Payment successful',n:'Payment successful',f:'ui-payment-successful.mp3',fin:1,sp:'xl',ic:'ok',notes:'A · C♯ · E, A major',cue:44.11},
  {k:'Payment recieved',n:'Payment received',f:'ui-payment-recieved.mp3',fin:1,sp:'sw',ic:'recv',notes:'G4 → C5 → G4',cue:12.72},
  {k:'Message sent',n:'Message sent',f:'ui-message-sent.mp3',fin:1,sp:'sw',ic:'sent',notes:'textured'},
- {k:'Message Recieved',n:'Message received',f:'ui-message-recieved.mp3',sp:'sw',ic:'msg',notes:'C5 → G4 → C5'},
- {k:'Message recieved 2',n:'Message received, take 2',f:'ui-message-recieved-2.mp3',sp:'',ic:'msg2',notes:'textured'},
- {k:'Money recieved',n:'Money received',f:'ui-money-recieved.mp3',sp:'',ic:'money',notes:'textured'},
- {k:'Notification 1',n:'Notification 1',f:'ui-notification-1.mp3',sp:'sw',ic:'bell',notes:'textured'},
+ {k:'Message Recieved',n:'Message received',f:'ui-message-recieved.mp3',sp:'sw',ic:'msg',notes:'C5 → G4 → C5',src:['coins flicked against each other, like picking a coin up off a granite floor','coins-on-granite-1']},
+ {k:'Message recieved 2',n:'Message received, take 2',f:'ui-message-recieved-2.mp3',sp:'',ic:'msg2',notes:'textured',src:['inspired by coins falling','coins-fall-temple-2']},
+ {k:'Money recieved',n:'Money received',f:'ui-money-recieved.mp3',sp:'',ic:'money',notes:'textured',src:['inspired by a cycle bell','cycle-tring-1']},
+ {k:'Notification 1',n:'Notification 1',f:'ui-notification-1.mp3',sp:'sw',ic:'bell',notes:'textured',src:['taken from credit cards falling','credit-cards-falling-1']},
  {k:'Notification 2',n:'Notification 2',f:'ui-notification-2.mp3',sp:'sw',ic:'bell',notes:'textured'}];
 const bright=c=>c<1500?'warm':c<4000?'bright':'metallic';
 const wave=(w,p,on,off)=>{const n=w.length||1,bw=100/n;return `<svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">${w.map((v,i)=>{const h=Math.max(1.5,Math.sqrt(v)*40);return `<rect x="${(i*bw+bw*.15).toFixed(2)}" y="${(22-h/2).toFixed(2)}" width="${(bw*.7).toFixed(2)}" height="${h.toFixed(2)}" rx="${(bw*.3).toFixed(2)}" fill="${i/n<p?on:off}"/>`}).join('')}</svg>`};
 const wcol=s=>s.sp==='xl'?['#FFC21A','rgba(255,255,255,.35)']:['#5F259F','#D5D9E2'];
 function renderKit(f){const list=KIT.filter(s=>f==='all'||(f==='final'?s.fin:!s.fin));
- $('#kit').innerHTML=list.map(s=>{const u=(window.UI||{})[s.k]||{wave:[],dur:0,cent:0},[on,off]=wcol(s);return `<article class="snd ${s.sp} ${s.fin?'final':''}" data-k="${s.k}"><div class="top"><span class="ic">${icon(s.ic)}</span><span class="tag ${s.fin?'':'x'}">${s.fin?'Final':'Exploration'}</span></div><h4>${s.n}</h4><div class="m">${u.dur.toFixed(1)} s · ${bright(u.cent)} · ${s.notes}</div><div class="wv">${wave(u.wave,0,on,off)}</div><div class="bot"><button class="rnd" aria-label="Play ${s.n}">${IC.play}</button>${s.cue?`<button class="ctx" data-cue="${s.cue}">In the ad at ${fmt(s.cue)} →</button>`:''}</div></article>`}).join('');
+ $('#kit').innerHTML=list.map(s=>{const u=(window.UI||{})[s.k]||{wave:[],dur:0,cent:0},[on,off]=wcol(s);return `<article class="snd ${s.sp} ${s.fin?'final':''}" data-k="${s.k}"><div class="top"><span class="ic">${icon(s.ic)}</span><span class="tag ${s.fin?'':'x'}">${s.fin?'Final':'Exploration'}</span></div><h4>${s.n}</h4><div class="m">${u.dur.toFixed(1)} s · ${bright(u.cent)} · ${s.notes}</div>${s.src?`<div class="from"><button class="srcplay" data-src="${s.src[1]}" aria-label="Hear the source recording">${IC.play}</button><span><b>Source</b>${s.src[0]}</span></div>`:''}<div class="wv">${wave(u.wave,0,on,off)}</div><div class="bot"><button class="rnd" aria-label="Play ${s.n}">${IC.play}</button>${s.cue?`<button class="ctx" data-cue="${s.cue}">In the ad at ${fmt(s.cue)} →</button>`:''}</div></article>`}).join('');
  $$('#kit .snd').forEach(el=>{const s=KIT.find(x=>x.k===el.dataset.k),u=(window.UI||{})[s.k]||{wave:[]},[on,off]=wcol(s),b=el.querySelector('.rnd'),wv=el.querySelector('.wv');
   b.addEventListener('click',()=>{$$('#kit .rnd').forEach(x=>x.innerHTML=IC.play);b.innerHTML=IC.pause;playSrc('media/'+s.f,p=>wv.innerHTML=wave(u.wave,p,on,off),()=>{b.innerHTML=IC.play;wv.innerHTML=wave(u.wave,0,on,off)})});
+  const sp=el.querySelector('.srcplay');sp&&sp.addEventListener('click',()=>{$$('#kit .rnd,#kit .srcplay').forEach(x=>x.innerHTML=IC.play);sp.innerHTML=IC.pause;playSrc('media/hunt/'+sp.dataset.src+'.mp3',null,()=>{sp.innerHTML=IC.play})});
   const c=el.querySelector('.ctx');c&&c.addEventListener('click',()=>{document.getElementById('rescore').scrollIntoView();f2.seek(+c.dataset.cue-1.5);f2.play()})})}
 $$('#sounds .tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#sounds .tabs button').forEach(x=>x.classList.toggle('on',x===b));renderKit(b.dataset.f)}));
 renderKit('all');
