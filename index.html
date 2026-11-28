@@ -184,6 +184,7 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .orb i{width:8px;height:8px;border-radius:50%;flex:none}
 .orb.big{font-size:18px;font-weight:600;color:var(--pp);padding:10px 18px 10px 12px}
 .orb.on{border-color:var(--pp)}
+.globe .sph{position:absolute;inset:0;z-index:2;pointer-events:none}
 .globe .gh{position:absolute;left:18px;top:14px;font-size:12.5px;color:var(--faint);z-index:4}
 @media(max-width:600px){.orb{font-size:12.5px;padding:6px 10px 6px 8px}.orb.big{font-size:14px;padding:7px 12px 7px 9px}.globe .india{height:62%}}
 .beamtx{margin-top:24px}
@@ -434,7 +435,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <span class="eyebrow">Money</span>
  <h2>What money is, and how money makes me feel.</h2>
  <div class="tabs" role="tablist"><button class="on" data-m="0" role="tab" aria-selected="true">Money</button><button data-m="1" role="tab" aria-selected="false">How does money make me feel?</button></div>
- <div class="board wide" id="bm"><div class="bd-ui"><span class="bd-hint">Drag the notes around :D</span><button class="bd-rs" data-tidy="bm">Tidy up</button></div></div>
+ <div class="globe wide" id="mglobe" aria-label="Money words orbiting a turning dotted globe"><span class="gh">Drag to spin</span></div>
 </div></section>
 
 <!-- 09 heritage -->
@@ -559,25 +560,33 @@ const boards={};
 const BW=['optimistic','warm','inclusive','big and small aspirations','optimism','seamless','ambitious','freedom','lives of people','joyous bursts of colour & movement','ascending energy','richness','delight','smooth','confidence'];
 const BWbig=['optimistic','big and small aspirations','joyous bursts of colour & movement','ascending energy','confidence'];
 const wordMake=big=>({cw:200,cls:(w,i)=>'word '+cols[i%cols.length]+(big.includes(w)?' big':''),html:w=>w.replace(/&/g,'&amp;')});
-/* orbiting brand words around India */
-{const G=$('#globe');const els=BW.map((w,i)=>{const d=document.createElement('span');d.className='orb'+(BWbig.includes(w)?' big':'');d.innerHTML='<i></i>'+w.replace(/&/g,'&amp;');d.querySelector('i').style.background=['#FFC21A','#1EA83C','#3D74E8','#F08A24','#5F259F'][i%5];G.appendChild(d);return d});
- const N=els.length,ga=Math.PI*(3-Math.sqrt(5));const P=els.map((_,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=ga*i;return [Math.cos(t)*r,y*.82,Math.sin(t)*r]});
- const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let rot=0,vel=RM?0:.0035,drag=null,vis=false,hover=false,raf=0,W=0,H=0;const tilt=-.32,ct=Math.cos(tilt),st=Math.sin(tilt);
- let ws=[];const size=()=>{W=G.clientWidth;H=G.clientHeight;ws=els.map(e=>e.offsetWidth)};new ResizeObserver(size).observe(G);size();
- const frame=()=>{raf=0;if(!drag&&!hover)rot+=vel;if(!drag&&!RM)vel+=(.0035-vel)*.02;const rx=W*(W<600?.46:.42),ry=H*.44;
-  for(let i=0;i<N;i++){const[x0,y0,z0]=P[i];const c=Math.cos(rot),s=Math.sin(rot);let x=x0*c+z0*s,z=-x0*s+z0*c,y=y0;const y2=y*ct-z*st,z2=y*st+z*ct;const k=(z2+1)/2;
-   const e=els[i],sc=.62+k*.5,hw=ws[i]*sc/2+8;const px=Math.max(hw,Math.min(W-hw,W/2+x*rx));e.style.transform=`translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${(H/2+y2*ry).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;e.style.opacity=(.22+k*.78).toFixed(2);e.style.zIndex=z2>0?3:1}
-  if(vis&&(!RM||drag))raf=requestAnimationFrame(frame)};
+/* orbiting words (brand words around India, money words around a dotted globe) */
+function Orbit(G,opt){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const ga=Math.PI*(3-Math.sqrt(5));const tilt=-.32,ct=Math.cos(tilt),st=Math.sin(tilt);
+ let els=[],P=[],ws=[],rot=0,vel=RM?0:.0035,drag=null,vis=false,hover=false,raf=0,W=0,H=0;
+ let cv=null,cx=null,SP=[];if(opt.sphere){cv=document.createElement('canvas');cv.className='sph';G.appendChild(cv);cx=cv.getContext('2d');const n=420;for(let i=0;i<n;i++){const y=1-(i+.5)/n*2,r=Math.sqrt(1-y*y),t=ga*i;SP.push([Math.cos(t)*r,y,Math.sin(t)*r])}}
+ const size=()=>{W=G.clientWidth;H=G.clientHeight;ws=els.map(e=>e.offsetWidth);if(cv){const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0)}};
+ const set=(words,big)=>{els.forEach(e=>e.remove());const cols=['#FFC21A','#1EA83C','#3D74E8','#F08A24','#5F259F'];
+  els=words.map((w,i)=>{const d=document.createElement('span');d.className='orb'+(big.includes(w)?' big':'');d.innerHTML='<i></i>'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;');d.querySelector('i').style.background=cols[i%5];
+   d.addEventListener('pointerenter',()=>{hover=true;d.classList.add('on')});d.addEventListener('pointerleave',()=>{hover=false;d.classList.remove('on')});G.appendChild(d);return d});
+  const N=els.length;P=els.map((_,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=ga*i;return [Math.cos(t)*r,y*.82,Math.sin(t)*r]});size();frame()};
+ const rotp=(p,c,s)=>{const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,y=p[1];return [x,y*ct-z*st,y*st+z*ct]};
+ function frame(){raf=0;if(!drag&&!hover)rot+=vel;if(!drag&&!RM)vel+=(.0035-vel)*.02;const c=Math.cos(rot),s=Math.sin(rot);const rx=W*(W<600?.46:.42),ry=H*.44;
+  if(cx){cx.clearRect(0,0,W,H);const R=Math.min(W,H)*(W<600?.3:.33);const c2=Math.cos(rot*.6),s2=Math.sin(rot*.6);for(const p of SP){const q=rotp(p,c2,s2),k=(q[2]+1)/2;cx.globalAlpha=.08+k*.62;cx.fillStyle='#5F259F';cx.beginPath();cx.arc(W/2+q[0]*R,H/2+q[1]*R,1.1+k*1.5,0,6.283);cx.fill()}cx.globalAlpha=1}
+  for(let i=0;i<els.length;i++){const q=rotp(P[i],c,s),k=(q[2]+1)/2,e=els[i],sc=.62+k*.5,hw=(ws[i]||0)*sc/2+8;const px=Math.max(hw,Math.min(W-hw,W/2+q[0]*rx));
+   e.style.transform=`translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${(H/2+q[1]*ry).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;e.style.opacity=(.22+k*.78).toFixed(2);e.style.zIndex=q[2]>0?3:1}
+  if(vis&&(!RM||drag))raf=requestAnimationFrame(frame)}
  const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ new ResizeObserver(()=>{size();frame()}).observe(G);
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()}).observe(G);
  G.addEventListener('pointerdown',e=>{G.setPointerCapture(e.pointerId);drag={x:e.clientX,t:performance.now()};G.classList.add('drag');go()});
  G.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dt=Math.max(1,performance.now()-drag.t);rot+=dx*.006;vel=dx*.006/(dt/16.7);drag.x=e.clientX;drag.t=performance.now();if(RM)go()});
  const up=()=>{drag=null;G.classList.remove('drag');go()};G.addEventListener('pointerup',up);G.addEventListener('pointercancel',up);
- els.forEach(e=>{e.addEventListener('pointerenter',()=>{hover=true;e.classList.add('on')});e.addEventListener('pointerleave',()=>{hover=false;e.classList.remove('on')})});
- frame();}
+ return {set};}
+Orbit($('#globe'),{}).set(BW,BWbig);
 const MW=[['Money','Security','Speed','Wallet','Reliable','Friendly','Crypto','Exchange','Notes','Coins','Trust','Bank transfer','How much is it?','UPI','Services','Transfer'],['How does money make me feel?','Relaxed','Freedom','Warm','Content','Grateful','Ambitious','Trustworthy','Reliable','Confident','Safe','Secure','Happy','Wealthy','Worthy']];
 const MB=[['Money','Notes','Coins','Trust'],['How does money make me feel?','Ambitious','Trustworthy','Secure','Wealthy']];
-const setM=i=>{boards.bm=Board($('#bm'),MW[i],wordMake(MB[i]));$$('#money .tabs button').forEach(b=>{const on=+b.dataset.m===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
+const MO=Orbit($('#mglobe'),{sphere:true});
+const setM=i=>{MO.set(MW[i],MB[i]);$$('#money .tabs button').forEach(b=>{const on=+b.dataset.m===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
 $$('#money .tabs button').forEach(b=>b.addEventListener('click',()=>setM(+b.dataset.m)));setM(0);
 const OBJ=[{n:'Cards',i:'obj-card.png'},{n:'Locks',i:'obj-lock.png'},{n:'Bell',i:'obj-bell.png'},{n:'Kaudi',i:'obj-kaudi.jpg'},{n:'Notes',i:'obj-notes.png'},{n:'Book',i:'obj-book.png'},{n:'Beam?',i:''}];
 boards.bo=Board($('#bo'),OBJ,{cw:170,cls:()=>'obj',html:o=>(o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:'<div class="bm"><i></i></div>')+`<b>${o.n}</b>`});
