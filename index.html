@@ -832,7 +832,7 @@ const ART={
 const H='media/hunt/';
 const OBJ=[
  {n:'Cards',i:'obj-card.png',t:[['falling','credit-cards-falling-1'],['falling, take 2','credit-cards-falling-2'],['falling, take 3','credit-cards-falling-3']]},
- {n:'Coins',a:'coins',t:[['in hand','coins-in-hand-3'],['on granite','coins-on-granite-1'],['on wood','coins-on-wood-2-1'],['on carpet','coins-on-carpet-2'],['falling at a temple','coins-fall-temple-2']]},
+ {n:'Coins',i:'obj-coin.png',t:[['in hand','coins-in-hand-3'],['on granite','coins-on-granite-1'],['on wood','coins-on-wood-2-1'],['on carpet','coins-on-carpet-2'],['falling at a temple','coins-fall-temple-2']]},
  {n:'Notes',i:'obj-notes.png',t:[['ruffling','money-notes-ruffling-1'],['ruffling, take 2','money-notes-ruffling-2'],['ruffling, take 3','money-notes-ruffling-3']]},
  {n:'Locks',i:'obj-lock.png',t:[['lock','lock-sound-2-1'],['lock, take 2','lock-sound-2-2'],['lock, take 3','lock-sound-2-3']]},
  {n:'Temple bell',i:'obj-bell.png',t:[['bell','temple-bell-1'],['bell, take 2','temple-bell-2'],['second bell','temple-bell-3-1'],['second bell, take 2','temple-bell-3-2']]},
@@ -840,8 +840,8 @@ const OBJ=[
  {n:'Kaudi',i:'obj-kaudi.jpg',t:[]},
  {n:'Coin ball',a:'ball',t:[['coins in a plastic ball','coins-in-plastic-ball-1'],['shaken','coins-in-plastic-ball-3'],['opening the ball','open-ball-coins-1'],['opening, take 2','open-ball-coins-2']]},
  {n:'Droplet',a:'drop',t:[['droplet','droplet-1'],['droplet, take 2','droplet-2'],['droplet, take 3','droplet-3']]},
- {n:'Cycle bell',a:'cycle',t:[['tring','cycle-tring-1'],['tring, take 2','cycle-tring-2'],['tring, take 3','cycle-tring-3']]},
- {n:'PVC pipe',a:'pipe',t:[['pipe with a plastic end','pvc-pipe-with-plastic-end-1'],['take 2','pvc-pipe-with-plastic-end-2'],['take 3','pvc-pipe-with-plastic-end-3']]},
+ {n:'Cycle bell',i:'obj-cyclebell.png',t:[['tring','cycle-tring-1'],['tring, take 2','cycle-tring-2'],['tring, take 3','cycle-tring-3']]},
+ {n:'PVC pipe',i:'obj-pipe.png',t:[['pipe with a plastic end','pvc-pipe-with-plastic-end-1'],['take 2','pvc-pipe-with-plastic-end-2'],['take 3','pvc-pipe-with-plastic-end-3']]},
  {n:'Beam?',a:'beam',t:[['woosh','woosh-1'],['woosh, take 2','woosh-2'],['woosh, take 3','woosh-3']]},
  {n:'A typical transaction',a:'phone',t:[['today’s PhonePe sound','typical-transaction-1'],['take 2','typical-transaction-2'],['take 3','typical-transaction-3']]}];
 const art=o=>o.i?`<img loading="lazy" decoding="async" src="img/${o.i}" alt="">`:o.a==='beam'?'<div class="bm"><i></i></div>':`<div class="art">${ART[o.a]}</div>`;
