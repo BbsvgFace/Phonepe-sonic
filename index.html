@@ -60,9 +60,9 @@ nav .nb:hover{background:var(--pp);box-shadow:0 0 0 4px rgba(95,37,159,.16)}
 @media(max-width:600px){nav{top:16px;width:calc(100% - 32px)}nav .in{padding:0 6px 0 18px}}
 
 /* hero */
-.hero{position:relative;overflow:clip;text-align:center;color:#fff;background:var(--bg)}
-.htop{position:relative;z-index:1;background:#4a1a85;padding:clamp(112px,10vw,140px) 24px clamp(40px,4.6vw,60px);border-bottom:1px solid rgba(255,255,255,.1)}
-.hband{position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) 24px clamp(28px,3.5vw,44px);background:linear-gradient(180deg,#5F259F 0%,#7240b8 26%,#a283e3 52%,#d9ccf3 74%,#f1ecf9 88%,var(--bg) 100%)}
+.hero{position:relative;overflow:clip;text-align:center;color:#fff;background:linear-gradient(180deg,#3f1675 0%,#5F259F 22%,#6f37b5 38%,#9573dc 58%,#c8b4f0 74%,#ece5f8 88%,var(--bg) 100%)}
+.htop{position:relative;z-index:1;padding:clamp(112px,10vw,140px) 24px 0}
+.hband{position:relative;z-index:1;padding:clamp(48px,6vw,80px) 24px clamp(44px,5.5vw,80px)}
 .beamfield{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .beamfield i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:999px;background:linear-gradient(90deg,transparent,var(--c) 40%,var(--c));will-change:transform;animation:beamdrift var(--d) linear infinite;animation-delay:var(--dl)}
 @keyframes beamdrift{0%{transform:translate(-22vw,22vw) rotate(-45deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(22vw,-22vw) rotate(-45deg);opacity:0}}
@@ -523,12 +523,12 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
 </div></nav>
 
 <header class="hero" id="top">
+ <div class="beamfield" aria-hidden="true"><i style="--x:8%;--y:38%;--w:34vw;--h:64px;--c:rgba(255,255,255,.13);--d:26s;--dl:-4s"></i><i style="--x:46%;--y:14%;--w:26vw;--h:46px;--c:rgba(255,255,255,.10);--d:32s;--dl:-18s"></i><i style="--x:70%;--y:52%;--w:30vw;--h:58px;--c:rgba(201,167,245,.22);--d:28s;--dl:-9s"></i><i style="--x:22%;--y:70%;--w:18vw;--h:34px;--c:rgba(255,194,26,.30);--d:22s;--dl:-14s"></i><i style="--x:84%;--y:10%;--w:16vw;--h:30px;--c:rgba(47,174,98,.26);--d:30s;--dl:-24s"></i><i style="--x:-6%;--y:8%;--w:22vw;--h:40px;--c:rgba(255,255,255,.08);--d:36s;--dl:-30s"></i><i style="--x:30%;--y:4%;--w:24vw;--h:44px;--c:rgba(255,255,255,.09);--d:34s;--dl:-12s"></i><i style="--x:62%;--y:24%;--w:20vw;--h:38px;--c:rgba(255,194,26,.22);--d:27s;--dl:-6s"></i></div>
  <div class="htop"><div class="ct">
   <span class="hdate">Music Technology · IIT Kanpur</span>
   <h1><span>The Sound of</span> <span>PhonePe</span></h1>
  </div></div>
  <div class="hband">
-  <div class="beamfield" aria-hidden="true"><i style="--x:8%;--y:38%;--w:34vw;--h:64px;--c:rgba(255,255,255,.13);--d:26s;--dl:-4s"></i><i style="--x:46%;--y:14%;--w:26vw;--h:46px;--c:rgba(255,255,255,.10);--d:32s;--dl:-18s"></i><i style="--x:70%;--y:52%;--w:30vw;--h:58px;--c:rgba(201,167,245,.22);--d:28s;--dl:-9s"></i><i style="--x:22%;--y:70%;--w:18vw;--h:34px;--c:rgba(255,194,26,.30);--d:22s;--dl:-14s"></i><i style="--x:84%;--y:10%;--w:16vw;--h:30px;--c:rgba(47,174,98,.26);--d:30s;--dl:-24s"></i><i style="--x:-6%;--y:8%;--w:22vw;--h:40px;--c:rgba(255,255,255,.08);--d:36s;--dl:-30s"></i></div>
   <p class="hsub">Building a sonic identity for India’s payments app.</p>
   <div class="beams" id="beams"></div>
   <img width="1800" height="765" class="phoneimg" src="img/hero.jpg" alt="Opening shot of the PhonePe Remittances ad: the husband at a fish harbour">
