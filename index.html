@@ -68,6 +68,8 @@ nav .nb:hover{background:var(--pp);box-shadow:0 0 0 4px rgba(95,37,159,.16)}
 @keyframes beamdrift{0%{transform:translate(-22vw,22vw) rotate(-45deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(22vw,-22vw) rotate(-45deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.beamfield i{animation:none;transform:rotate(-45deg)}}
 .hero .ct,.hero .hsub,.hero .beams,.hero .phoneimg{position:relative;z-index:2}
+.hpill{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(24px,3vw,36px);padding:6px 22px 6px 6px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 clamp(14px,1.3vw,17px)/1.2 var(--logo);color:#fff;text-align:left}
+.hpill img{flex:none;width:clamp(32px,3vw,40px);height:auto;aspect-ratio:1;border-radius:50%;background:#fff;object-fit:cover}
 .hdate{display:block;font:600 11px/1.2 var(--F);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .hero .ghost{position:absolute;border-radius:999px;background:rgba(255,255,255,.07);transform:rotate(-45deg);pointer-events:none}
 .hero .ct{position:relative;z-index:2;max-width:1180px;margin:0 auto}
@@ -187,8 +189,8 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .stg>*{opacity:0}
 .stg.in>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 55ms)}
 @keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
-.hero .hdate,.hero h1,.hero .hsub,.hero .beam,.hero .phoneimg{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.hero h1{animation-delay:.08s}.hero .hsub{animation-delay:.16s}
+.hero .hdate,.hero h1,.hero .hpill,.hero .hsub,.hero .beam,.hero .phoneimg{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .hpill{animation-delay:.14s}.hero .hsub{animation-delay:.2s}
 .hero .beam:nth-child(1){animation-delay:.26s}.hero .beam:nth-child(2){animation-delay:.34s}.hero .beam:nth-child(3){animation-delay:.42s}
 .hero .phoneimg{animation-delay:.5s;animation-duration:1.2s}
 .page{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
@@ -197,7 +199,7 @@ ul.bl li i{font-style:normal;flex:0 0 auto;width:22px;color:var(--ink);font-size
 .snd:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(14,16,20,.28)}
 .rule,.lg3 .l,.stats>div,.logos>div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 .rule:hover,.lg3 .l:hover,.stats>div:hover,.logos>div:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(14,16,20,.25)}
-@media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;translate:none;transition:none}.rv.zoom img,.rv.zoom video{scale:1}.stg>*{opacity:1}.stg.in>*{animation:none}.hero .hdate,.hero h1,.hero .hsub,.hero .beam,.hero .phoneimg{animation:none}.prog{display:none}}
+@media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;translate:none;transition:none}.rv.zoom img,.rv.zoom video{scale:1}.stg>*{opacity:1}.stg.in>*{animation:none}.hero .hdate,.hero h1,.hero .hpill,.hero .hsub,.hero .beam,.hero .phoneimg{animation:none}.prog{display:none}}
 /* foley sampler */
 .sampler{margin-top:clamp(28px,4vw,44px);background:linear-gradient(180deg,#221c2c,#141118);border-radius:28px;padding:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -28px rgba(20,0,50,.55);color:#fff}
 .smp-top{margin-bottom:14px}
@@ -527,6 +529,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body);grid-column:1/-1}
  <div class="htop"><div class="ct">
   <span class="hdate">Music Technology · IIT Kanpur</span>
   <h1><span>The Sound of</span> <span>PhonePe</span></h1>
+  <span class="hpill"><img src="img/logo-icon.png" alt="PhonePe logo" width="40" height="40">Concept project for PhonePe</span>
  </div></div>
  <div class="hband">
   <p class="hsub">Building a sonic identity for India’s payments app.</p>
