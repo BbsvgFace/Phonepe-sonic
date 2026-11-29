@@ -108,7 +108,7 @@ extra = (
     "-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.68}"
 )
 # the Framer Navigation Bar sits above the component, so the hero no longer needs room for a floating nav
-extra_end = ".pps-in .hero.hero{padding-top:64px}"
+extra_end = ".pps-in .htop.htop{padding-top:clamp(44px,5cqw,64px)}"
 CSS = swap_assets(extra + "".join(out) + extra_end)
 CSS = re.sub(r"\s*\n\s*", "", CSS)
 
@@ -202,6 +202,7 @@ POST = r"""
     }
 """
 
+DISPLAY_FONT_URL = re.search(r'<link href="(https://api\.fontshare\.com/[^"]+)"', src).group(1).replace("&amp;", "&")
 FONT_URL = re.search(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)"', src).group(1).replace("&amp;", "&")
 
 tsx = f"""// @ts-nocheck
@@ -212,6 +213,7 @@ import {{ useEffect, useRef }} from "react"
 import {{ RenderTarget }} from "framer"
 
 const FONT_URL: string = {json.dumps(FONT_URL)}
+const DISPLAY_FONT_URL: string = {json.dumps(DISPLAY_FONT_URL)}
 const CSS: string = {json.dumps(CSS, ensure_ascii=False)}
 const HTML: string = {json.dumps(HTML, ensure_ascii=False)}
 
@@ -245,6 +247,7 @@ export default function PhonePeSonicCaseStudy(props: {{ style?: React.CSSPropert
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
             <link rel="stylesheet" href={{FONT_URL}} />
+            <link rel="stylesheet" href={{DISPLAY_FONT_URL}} />
             <style dangerouslySetInnerHTML={{{{ __html: CSS }}}} />
             <div ref={{ref}} className="pps-in" dangerouslySetInnerHTML={{{{ __html: HTML }}}} />
         </div>
